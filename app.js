@@ -153,7 +153,7 @@ const TRANS = {
     toast_kursset_entfernt: (name, n) => `„${name}" entfernt (${n} Karten)`,
     kursset_speicher: (u, q) => `Belegt auf diesem Gerät: ca. ${u} MB${q ? ' von ' + q : ''}`,
     kursset_laedt: (i, n) => n > 1 ? `Lädt Teil ${i}/${n} …` : 'Lädt …',
-    md_titel: '▶ MemoDive fortsetzen?', ml_fortsetzen: 'Fortsetzen', ml_zuletzt: 'Zuletzt genutzt', ml_leer: 'Noch nichts gespeichert. Hier erscheinen deine letzten Auswahlen und angefangene Runden.', ml_karten: (n) => `${n} Karte${n !== 1 ? 'n' : ''}`, ml_lernen: 'Lernen', ml_stand: (l, i, n, d) => `${l} · Karte ${i} von ${n} · ${d}`, ml_version: 'Stand', ml_weg: 'Diese Gruppen gibt es nicht mehr', lst_titel: '▶ Lernen fortsetzen?', md_weiter: (l, i, n, d) => `Fortsetzen: ${l} · Karte ${i} von ${n} · ${d}`, md_neu: 'Neu starten', md_loeschen: 'Stand löschen',
+    md_titel: '▶ MemoDive fortsetzen?', raten_keine: '🎯 In dieser Auswahl gibt es keine Rate-Fragen. Es geht normal weiter.', karte_fehler: (id) => `Karte fehlerhaft: ${id}`, import_probleme: (n, ids) => `⚠️ ${n} Karte${n !== 1 ? 'n' : ''} mit ungewöhnlichen Feldern (werden trotzdem importiert und sicher angezeigt): ${ids}`, alle_waehlen: 'Alle wählen', keine_waehlen: 'Keine wählen', ml_fortsetzen: 'Fortsetzen', ml_zuletzt: 'Zuletzt genutzt', ml_leer: 'Noch nichts gespeichert. Hier erscheinen deine letzten Auswahlen und angefangene Runden.', ml_karten: (n) => `${n} Karte${n !== 1 ? 'n' : ''}`, ml_lernen: 'Lernen', ml_stand: (l, i, n, d) => `${l} · Karte ${i} von ${n} · ${d}`, ml_version: 'Stand', ml_weg: 'Diese Gruppen gibt es nicht mehr', lst_titel: '▶ Lernen fortsetzen?', md_weiter: (l, i, n, d) => `Fortsetzen: ${l} · Karte ${i} von ${n} · ${d}`, md_neu: 'Neu starten', md_loeschen: 'Stand löschen',
     md_entfallen: (n) => `${n} Karte${n !== 1 ? 'n' : ''} gibt es nicht mehr und ${n !== 1 ? 'wurden' : 'wurde'} übersprungen`,
     pw_titel: '🔒 Passwort für dieses Set', pw_text: (n) => `„${n}“ ist passwortgeschützt. Das Passwort hast du von der Kursleitung bekommen.`,
     pw_label: 'Passwort', pw_merken: 'Auf diesem Gerät merken (damit Updates ohne neue Eingabe laufen)', pw_ok: 'Entsperren', pw_abbrechen: 'Abbrechen',
@@ -419,7 +419,7 @@ const TRANS = {
     toast_kursset_entfernt: (name, n) => `"${name}" removed (${n} cards)`,
     kursset_speicher: (u, q) => `Used on this device: approx. ${u} MB${q ? ' of ' + q : ''}`,
     kursset_laedt: (i, n) => n > 1 ? `Loading part ${i}/${n} …` : 'Loading …',
-    md_titel: '▶ Continue MemoDive?', ml_fortsetzen: 'Continue', ml_zuletzt: 'Recently used', ml_leer: 'Nothing saved yet. Your latest selections and unfinished rounds will show up here.', ml_karten: (n) => `${n} card${n !== 1 ? 's' : ''}`, ml_lernen: 'Learn', ml_stand: (l, i, n, d) => `${l} · card ${i} of ${n} · ${d}`, ml_version: 'Version', ml_weg: 'These groups no longer exist', lst_titel: '▶ Continue learning?', md_weiter: (l, i, n, d) => `Continue: ${l} · card ${i} of ${n} · ${d}`, md_neu: 'Start over', md_loeschen: 'Delete progress',
+    md_titel: '▶ Continue MemoDive?', raten_keine: '🎯 This selection has no guessing questions. Continuing normally.', karte_fehler: (id) => `Faulty card: ${id}`, import_probleme: (n, ids) => `⚠️ ${n} card${n !== 1 ? 's' : ''} with unusual fields (imported anyway and shown safely): ${ids}`, alle_waehlen: 'Select all', keine_waehlen: 'Select none', ml_fortsetzen: 'Continue', ml_zuletzt: 'Recently used', ml_leer: 'Nothing saved yet. Your latest selections and unfinished rounds will show up here.', ml_karten: (n) => `${n} card${n !== 1 ? 's' : ''}`, ml_lernen: 'Learn', ml_stand: (l, i, n, d) => `${l} · card ${i} of ${n} · ${d}`, ml_version: 'Version', ml_weg: 'These groups no longer exist', lst_titel: '▶ Continue learning?', md_weiter: (l, i, n, d) => `Continue: ${l} · card ${i} of ${n} · ${d}`, md_neu: 'Start over', md_loeschen: 'Delete progress',
     md_entfallen: (n) => `${n} card${n !== 1 ? 's' : ''} no longer exist${n !== 1 ? '' : 's'} and ${n !== 1 ? 'were' : 'was'} skipped`,
     pw_titel: '🔒 Password for this set', pw_text: (n) => `"${n}" is password protected. You received the password from your instructor.`,
     pw_label: 'Password', pw_merken: 'Remember on this device (so updates need no new entry)', pw_ok: 'Unlock', pw_abbrechen: 'Cancel',
@@ -1072,18 +1072,34 @@ function parseLinks(val) {
     .filter(l => /^https?:\/\/.+/.test(l));
 }
 
-function linksHtml(arr) {
-  if (!arr?.length) return '';
-  return arr.map(url => {
-    const label = url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').substring(0, 40);
+// Links einer Karte vereinheitlichen: String → Link; Objekt mit url → Link (Text = titel oder Dateiname); sonst überspringen
+function kLinks(k, arr = k?.links) {
+  if (arr == null) return [];
+  if (!Array.isArray(arr)) { kartenWarnung(k, 'links', arr); return []; }
+  const out = [];
+  for (const l of arr) {
+    if (typeof l === 'string' && l.trim()) out.push({ url: l.trim(), titel: '' });
+    else if (l && typeof l === 'object' && typeof l.url === 'string' && l.url.trim()) out.push({ url: l.url.trim(), titel: typeof l.titel === 'string' ? l.titel.trim() : '' });
+    else kartenWarnung(k, 'links', l);
+  }
+  return out;
+}
+function linkUrls(k) { return kLinks(k).map(l => l.url); }
+function linksHtml(arr, k) {
+  const liste = kLinks(k, arr);
+  if (!liste.length) return '';
+  return liste.map(({ url, titel }) => {
+    const datei = url.split(/[?#]/)[0].replace(/\/$/, '').split('/').pop() || '';
+    const kurz = url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').substring(0, 40);
+    const label = titel || (/\.[a-z0-9]{2,5}$/i.test(datei) ? decodeURIComponent(datei) : kurz);
     return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="link-btn">🔗 ${esc(label)}</a>`;
   }).join('');
 }
 
-function showLinks(elId, arr) {
+function showLinks(elId, arr, k) {
   const el = document.getElementById(elId);
   if (!el) return;
-  const html = linksHtml(arr);
+  const html = linksHtml(arr, k);
   if (html) { el.innerHTML = html; el.classList.remove('hidden'); }
   else        el.classList.add('hidden');
 }
@@ -1493,7 +1509,7 @@ function zeigeNameAuto() {
     document.getElementById('lern-name-overlay').classList.remove('hidden');
     const n = document.getElementById('lern-notiz-text');
     if (hatNotizInhalt(s)) { n.innerHTML = notizHtml(s); n.classList.remove('hidden'); } else n.classList.add('hidden');
-    showLinks('lern-card-links', s.links || []);
+    showLinks('lern-card-links', s.links, s);
     showVideo('lern-card-video', s);
   } else if (kartenModus === 'text') {
     document.getElementById('lern-name-karte').classList.add('hidden');
@@ -1503,7 +1519,7 @@ function zeigeNameAuto() {
     resetScrollIndikatoren();
     const nr = document.getElementById('lern-notiz-text-rueck');
     if (hatNotizInhalt(s)) { nr.innerHTML = notizHtml(s); nr.classList.remove('hidden'); } else nr.classList.add('hidden');
-    showLinks('lern-card-links', s.links || []);
+    showLinks('lern-card-links', s.links, s);
     showVideo('lern-card-video', s);
   } else if (lernModus === 'name') {
     renderFotoSlideshow('lern-foto', 'lernkarte-foto-wrapper', s);
@@ -1511,13 +1527,13 @@ function zeigeNameAuto() {
     document.getElementById('lern-name-karte').classList.add('hidden');
     const n = document.getElementById('lern-notiz-text');
     if (hatNotizInhalt(s)) { n.innerHTML = notizHtml(s); n.classList.remove('hidden'); } else n.classList.add('hidden');
-    showLinks('lern-card-links', s.links || []);
+    showLinks('lern-card-links', s.links, s);
     showVideo('lern-card-video', s);
   } else {
     document.getElementById('lern-name-overlay').classList.remove('hidden');
     const n = document.getElementById('lern-notiz-text');
     if (hatNotizInhalt(s)) { n.innerHTML = notizHtml(s); n.classList.remove('hidden'); } else n.classList.add('hidden');
-    showLinks('lern-card-links', s.links || []);
+    showLinks('lern-card-links', s.links, s);
     showVideo('lern-card-video', s);
   }
   document.getElementById('lern-hint-pill').classList.add('hidden');
@@ -1847,12 +1863,27 @@ function sammlungVonKarte(k) {
 // Anzeigetext eines Kartenfelds in der gewählten Sprache.
 // fallback=true: englische Fassung fehlt, deutscher Text wird ersatzweise gezeigt.
 // Sammlungen mit zweisprachig_inhalt:true behalten ihren Inhalt in beiden Sprachen.
+// Falscher Typ in einem Kartenfeld führt nie zum Absturz: leeres Feld plus Warnung in der Konsole
+const kartenWarnungen = new Set();
+function kartenWarnung(k, feld, wert) {
+  const key = (k?.id || '?') + '|' + feld;
+  if (kartenWarnungen.has(key)) return;
+  kartenWarnungen.add(key);
+  try { console.warn(`MemoFix: Karte ${k?.id || '?'} – Feld „${feld}“ hat einen unerwarteten Typ (${Array.isArray(wert) ? 'Liste' : typeof wert}) und wird ignoriert.`); } catch (_) {}
+}
+function textFeld(k, feld) {
+  const v = k?.[feld];
+  if (v == null || v === '') return '';
+  if (typeof v === 'string') return v;
+  kartenWarnung(k, feld, v);
+  return '';
+}
 function kText(k, feld) {
-  const de = k[feld] || '';
+  const de = textFeld(k, feld);
   if (!istEn()) return { text: de, fallback: false };
   if (sammlungVonKarte(k)?.zweisprachig_inhalt) return { text: de, fallback: false };
-  const en = k[feld + '_en'];
-  if (en && String(en).trim()) return { text: en, fallback: false };
+  const en = textFeld(k, feld + '_en');
+  if (en && en.trim()) return { text: en, fallback: false };
   return { text: de, fallback: !!de };
 }
 function kName(k) { return kText(k, 'name').text; }
@@ -1860,7 +1891,7 @@ function sammlungName(sam) { return (istEn() && sam.name_en) ? sam.name_en : sam
 function gruppeName(g)     { return (istEn() && g.name_en)   ? g.name_en   : g.name; }
 const DE_BADGE = '<span class="de-badge" title="Deutsch (noch keine englische Fassung)">DE</span>';
 function nameMitBadge(k) { const n = kText(k, 'name'); return esc(n.text) + (n.fallback ? ' ' + DE_BADGE : ''); }
-function hatNotizInhalt(k) { return !!(k.notiz || k.merke || k.notiz_en || k.merke_en); }
+function hatNotizInhalt(k) { return ['notiz', 'merke', 'notiz_en', 'merke_en'].some(f => textFeld(k, f)); }
 function notizHtml(k) {
   const n = kText(k, 'notiz'), m = kText(k, 'merke');
   return renderNotizHtml(n.text, m.text, { fallback: n.fallback || m.fallback });
@@ -2011,7 +2042,7 @@ function fillKarteDetail(s) {
   const notizEl = document.getElementById('karte-detail-notiz');
   if (hatNotizInhalt(s)) { notizEl.innerHTML = notizHtml(s); notizEl.classList.remove('hidden'); }
   else { notizEl.classList.add('hidden'); }
-  showLinks('karte-detail-links', s.links || []);
+  showLinks('karte-detail-links', s.links, s);
   showVideo('karte-detail-video', s);
   const favBtn = document.getElementById('btn-detail-favorit');
   if (favBtn) { favBtn.classList.toggle('aktiv', !!s.favorit); }
@@ -2117,7 +2148,7 @@ async function erstelleKartenBild(s) {
 
   // Nur kurze Hinweise auf Links/Video — keine URLs
   const hints = [];
-  if (s.links?.length) hints.push(`🔗 ${s.links.length === 1 ? '1 Weblink' : s.links.length + ' Weblinks'}`);
+  { const n = kLinks(s).length; if (n) hints.push(`🔗 ${n === 1 ? '1 Weblink' : n + ' Weblinks'}`); }
   if (s.videoId)       hints.push(`▶ ${s.videoTitel || 'Video'}`);
 
   const samName = (sam ? sammlungName(sam) : '').toUpperCase();
@@ -2260,7 +2291,7 @@ async function teileKarte(s) {
   const zeilen = [`📌 ${s.name}`];
   if (s.modus === 'text' && s.vorderseite) { zeilen.push(''); zeilen.push(s.vorderseite.trim()); }
   if (s.notiz)       { zeilen.push(''); zeilen.push(`📝 ${s.notiz.trim()}`); }
-  if (s.links?.length) { zeilen.push(''); s.links.forEach(l => zeilen.push(`🔗 ${l}`)); }
+  { const l = kLinks(s); if (l.length) { zeilen.push(''); l.forEach(x => zeilen.push(`🔗 ${x.titel ? x.titel + ': ' : ''}${x.url}`)); } }
   if (s.videoId) {
     zeilen.push('');
     const ytUrl = `https://www.youtube.com/watch?v=${s.videoId}`;
@@ -2376,7 +2407,7 @@ function karteItemHtml(s, idx, total) {
       <div class="karte-foto-wrapper">
         ${thumb}
       </div>
-      <span class="karte-name karte-detail-trigger" data-id="${s.id}">${nameMitBadge(s)}${s.notiz ? ' <span style="opacity:.45;font-size:.7rem">📝</span>' : ''}${s.merke ? ' <span style="opacity:.55;font-size:.7rem">📌</span>' : ''}${s.links?.length ? ' <span style="opacity:.45;font-size:.7rem">🔗</span>' : ''}${s.videoId ? ' <span style="opacity:.55;font-size:.7rem">▶</span>' : ''}</span>
+      <span class="karte-name karte-detail-trigger" data-id="${s.id}">${nameMitBadge(s)}${s.notiz ? ' <span style="opacity:.45;font-size:.7rem">📝</span>' : ''}${s.merke ? ' <span style="opacity:.55;font-size:.7rem">📌</span>' : ''}${kLinks(s).length ? ' <span style="opacity:.45;font-size:.7rem">🔗</span>' : ''}${s.videoId ? ' <span style="opacity:.55;font-size:.7rem">▶</span>' : ''}</span>
       <button class="btn-favorit${s.favorit ? ' aktiv' : ''}" data-id="${s.id}" title="${s.favorit ? t('fav_entfernen') : t('fav_markieren')}">★</button>
       ${showMove ? `<button class="btn-karte-move" data-id="${s.id}" data-gid="${s.gruppeId}" data-dir="up" ${idx === 0 ? 'disabled' : ''}>▲</button>
       <button class="btn-karte-move" data-id="${s.id}" data-gid="${s.gruppeId}" data-dir="down" ${idx === total - 1 ? 'disabled' : ''}>▼</button>` : ''}
@@ -2673,7 +2704,16 @@ function saveLernSelection() {
   localStorage.setItem('memoLernGids', JSON.stringify(getSelectedGids()));
 }
 
+function updateLernAlleWaehlen() {
+  const b = document.getElementById('btn-lern-alle-waehlen'); if (!b) return;
+  const alle = document.querySelectorAll('.gruppe-check-item'), gew = document.querySelectorAll('.gruppe-check-item.selected');
+  const voll = alle.length > 0 && gew.length === alle.length;
+  b.textContent = t(voll ? 'keine_waehlen' : 'alle_waehlen');
+  b.dataset.voll = voll ? '1' : '';
+  b.classList.toggle('hidden', !alle.length);
+}
 function updateLernStartBtn() {
+  updateLernAlleWaehlen();
   const total = getSelectedGids().reduce((s, gid) => s + gruppeKartenAnzahl(gid), 0);
   const btn = document.getElementById('btn-lernen-start');
   btn.disabled = total === 0;
@@ -2830,7 +2870,32 @@ function setText(id, val) {
   if (el) el.textContent = val;
 }
 
+// Fehler beim Aufbau einer einzelnen Karte beenden nie die Sitzung: Fehlerkarte zeigen, weiterblättern geht
 function zeigeKarte() {
+  try { zeigeKarteIntern(); }
+  catch (err) { fehlerKarte(err); }
+}
+function zeigeName(wertung) {
+  try { zeigeNameIntern(wertung); }
+  catch (err) { fehlerKarte(err); }
+}
+function fehlerKarte(err) {
+  const s = lernKarten[lernIndex], id = s?.id || '?';
+  try { console.error(`MemoFix: Karte ${id} konnte nicht angezeigt werden`, err); } catch (_) {}
+  isAnimating = false; nameVisible = true;
+  const $id = x => document.getElementById(x);
+  ['lernkarte-foto-wrapper', 'lernkarte-text-scroll-wrap', 'lern-name-overlay', 'lern-card-links', 'lern-card-video'].forEach(x => $id(x)?.classList.add('hidden'));
+  const nk = $id('lern-name-karte'), nt = $id('lern-name-karte-text');
+  if (nt) nt.textContent = tf('karte_fehler', id);
+  nk?.classList.remove('hidden');
+  const card = $id('lernkarte'); if (card) { card.style.transition = 'none'; card.style.transform = ''; card.classList.remove('fly-out-up', 'fly-out-down'); }
+  const ab = $id('btn-aufdecken'); if (ab) ab.style.visibility = 'hidden';
+  const total = lernKarten.length;
+  $id('btn-zurueck')?.classList.toggle('invisible', lernIndex === 0);
+  $id('btn-weiter')?.classList.toggle('invisible', lernIndex >= total - 1);
+  if (spielAktiv) { try { spielRender(); } catch (_) {} }
+}
+function zeigeKarteIntern() {
   nameVisible     = false;
   aktuelleWertung = null;
   isAnimating     = false;
@@ -2922,7 +2987,7 @@ function zeigeKarte() {
   if (spielAktiv) { if (!spiel.sprache) spielKarteAngezeigt(); } else mdSpeichern();
 }
 
-function zeigeName(wertung) {
+function zeigeNameIntern(wertung) {
   nameVisible     = true;
   aktuelleWertung = wertung;
   const s           = lernKarten[lernIndex];
@@ -2939,7 +3004,7 @@ function zeigeName(wertung) {
     const notizEl = document.getElementById('lern-notiz-text');
     if (hatNotizInhalt(s)) { notizEl.innerHTML = notizHtml(s); notizEl.classList.remove('hidden'); }
     else { notizEl.classList.add('hidden'); }
-    showLinks('lern-card-links', s.links || []);
+    showLinks('lern-card-links', s.links, s);
     showVideo('lern-card-video', s);
   } else if (kartenModus === 'text') {
     // Begriff-Karte normal aufdecken: Info/Definition (+ Fotos) anzeigen (Begriff war vorne)
@@ -2951,7 +3016,7 @@ function zeigeName(wertung) {
     const notizRueck = document.getElementById('lern-notiz-text-rueck');
     if (hatNotizInhalt(s)) { notizRueck.innerHTML = notizHtml(s); notizRueck.classList.remove('hidden'); }
     else { notizRueck.classList.add('hidden'); }
-    showLinks('lern-card-links', s.links || []);
+    showLinks('lern-card-links', s.links, s);
     showVideo('lern-card-video', s);
   } else if (lernModus === 'name') {
     // Foto-Karte umgekehrt aufdecken: Bild anzeigen
@@ -2961,7 +3026,7 @@ function zeigeName(wertung) {
     const notizEl = document.getElementById('lern-notiz-text');
     if (hatNotizInhalt(s)) { notizEl.innerHTML = notizHtml(s); notizEl.classList.remove('hidden'); }
     else { notizEl.classList.add('hidden'); }
-    showLinks('lern-card-links', s.links || []);
+    showLinks('lern-card-links', s.links, s);
     showVideo('lern-card-video', s);
   } else {
     // Foto-Karte normal aufdecken: Begriff im Overlay
@@ -2969,7 +3034,7 @@ function zeigeName(wertung) {
     const notizEl = document.getElementById('lern-notiz-text');
     if (hatNotizInhalt(s)) { notizEl.innerHTML = notizHtml(s); notizEl.classList.remove('hidden'); }
     else { notizEl.classList.add('hidden'); }
-    showLinks('lern-card-links', s.links || []);
+    showLinks('lern-card-links', s.links, s);
     showVideo('lern-card-video', s);
   }
   // Hint Pill verstecken, Fortschrittsbalken aktualisieren
@@ -3145,7 +3210,7 @@ async function openKarteEditModal(studentId, mode) {
   document.getElementById('karte-edit-merke').value = s.merke || '';
   EN_FELDER_KARTE.forEach(f => { document.getElementById('karte-edit-' + f.replace('_', '-')).value = s[f] || ''; });
   document.getElementById('karte-edit-en').open = EN_FELDER_KARTE.some(f => s[f]);
-  document.getElementById('karte-edit-links').value = (s.links || []).join('\n');
+  document.getElementById('karte-edit-links').value = linkUrls(s).join('\n');
   document.getElementById('karte-edit-video').value = s.videoId || '';
   const editVideoStatus = document.getElementById('karte-edit-video-status');
   if (editVideoStatus) {
@@ -3681,9 +3746,10 @@ async function ladeKursset(set, opt = {}) {
     for (const sam of daten.sammlungen) {
       const vorh = sammlungen.find(x => x.id === sam.id);
       const enS = {};
-      ['name_en', 'zweisprachig_inhalt'].forEach(f => { if (sam[f] != null) enS[f] = sam[f]; });
+      ['name_en', 'zweisprachig_inhalt', 'standardModus'].forEach(f => { if (sam[f] != null) enS[f] = sam[f]; });
       const marke = { kurssetId: set.id, kurssetHash: set.hash || '', kurssetStand: set.stand || '' };
       const samRec = vorh ? { ...vorh, name: sam.name, ...enS, ...marke } : { ...sam, ...marke };
+      if (sam.standardModus == null) delete samRec.standardModus;   // das Kursset bestimmt den Standard-Modus
       delete samRec.kurssetEntfernt;
       await dbPut('sammlungen', samRec);
     }
@@ -4594,6 +4660,9 @@ document.getElementById('btn-alle-waehlen').addEventListener('click', () => {
   document.querySelectorAll('.gruppe-check-item').forEach(el => el.classList.add('selected'));
   updateLernStartBtn();
   saveLernSelection();
+});
+document.getElementById('btn-lern-alle-waehlen')?.addEventListener('click', e => {
+  document.getElementById(e.currentTarget.dataset.voll ? 'btn-keine-waehlen' : 'btn-alle-waehlen').click();
 });
 document.getElementById('btn-keine-waehlen').addEventListener('click', () => {
   document.querySelectorAll('.gruppe-check-item').forEach(el => el.classList.remove('selected'));
@@ -5750,6 +5819,19 @@ window.addEventListener('load', function() {
   win.document.close();
 }
 
+// Import-Prüfung: Karten mit Feldern im falschen Typ auflisten (Import läuft trotzdem)
+function importProbleme(karten) {
+  const TEXT = ['name', 'notiz', 'merke', 'vorderseite', 'name_en', 'notiz_en', 'merke_en', 'vorderseite_en'];
+  const ids = [];
+  for (const k of (karten || [])) {
+    const falsch = TEXT.some(f => k[f] != null && typeof k[f] !== 'string')
+      || (k.links != null && (!Array.isArray(k.links) || k.links.some(l => !(typeof l === 'string' || (l && typeof l === 'object' && typeof l.url === 'string')))))
+      || (k.raten != null && !ratenForm(k.raten));
+    if (falsch) ids.push(k.id || '?');
+  }
+  return ids;
+}
+
 // Import Modal
 document.getElementById('btn-import-trigger').addEventListener('click', () =>
   document.getElementById('input-import').click());
@@ -5772,6 +5854,9 @@ document.getElementById('input-import').addEventListener('change', async e => {
       </div>`;
     }).join('');
 
+    { const prob = importProbleme(data.studenten);
+      if (prob.length) document.getElementById('import-gruppen-info').insertAdjacentHTML('beforeend',
+        `<p class="import-probleme">${esc(tf('import_probleme', prob.length, prob.slice(0, 12).join(', ') + (prob.length > 12 ? ' …' : '')))}</p>`); }
     document.querySelectorAll('.import-modus-btn').forEach(b => b.classList.remove('active'));
     document.querySelector('.import-modus-btn[data-modus="hinzufuegen"]').classList.add('active');
     document.getElementById('import-modal').classList.remove('hidden');
@@ -5816,7 +5901,7 @@ document.getElementById('btn-import-start').addEventListener('click', async () =
       for (const sam of (importDatenBuffer.sammlungen || [])) {
         const vorh = sammlungen.find(x => x.id === sam.id);
         if (!vorh) { await dbPut('sammlungen', sam); continue; }
-        const m = ergaenzeEnFelder(vorh, sam, ['name_en', 'zweisprachig_inhalt']);
+        const m = ergaenzeEnFelder(vorh, sam, ['name_en', 'zweisprachig_inhalt', 'standardModus']);
         if (m) await dbPut('sammlungen', m);
       }
       for (const importGruppe of importDatenBuffer.gruppen) {
@@ -6802,8 +6887,11 @@ function spielStarten() {
   mk('spiel-tron', 'spiel-tron hidden', area);
   mk('spiel-raten', 'spiel-raten hidden', area);
   [hud, panel, document.getElementById('spiel-banner'), document.getElementById('spiel-raten')].forEach(el => el.addEventListener('click', spielKlick));
-  spiel.raten = 0; spiel.ratenId = null; spiel.ratenGew = null;
+  spiel.raten = 0; spiel.ratenId = null; spiel.ratenGew = null; spiel.letzterIndex = null;
   ratenLaden();
+  // Sammlung mit standardModus (z. B. "raten-immer"): diesen Modus vorauswählen, Umschalten bleibt möglich
+  { const sm = standardModusFuer(lernKarten);
+    if (sm === 2) { if (lernKarten.some(ratenGueltig)) spiel.raten = 2; else toast(t('raten_keine')); } }
   spielRender();
   praesiAutofitPlanen();
   let gesehen = false;
@@ -6822,7 +6910,7 @@ function spielAufraeumen() {
   document.body.classList.remove('spiel');
   ['spiel-hud', 'spiel-wer', 'spiel-banner', 'spiel-raten', 'spiel-zeitbalken', 'spiel-tron', 'spiel-podium', 'spiel-modal', 'spiel-kb', 'spiel-emoji', 'spiel-menue'].forEach(id => document.getElementById(id)?.remove());
   spiel.namen = []; spiel.verlauf = []; spiel.vergeben = new Set(); spiel.klasse = 0; spiel.aktuell = null;
-  spiel.raten = 0; spiel.ratenId = null; spiel.ratenGew = null;
+  spiel.raten = 0; spiel.ratenId = null; spiel.ratenGew = null; spiel.letzterIndex = null;
   spiel.standKey = null; spiel.standId = null;
   if (spiel.gemerkt) {
     const g = spiel.gemerkt; spiel.gemerkt = null;
@@ -7017,6 +7105,8 @@ function spielSpracheWechseln() {
 
 function spielKarteAngezeigt() {
   if (!spielAktiv) return;
+  if (spielRatenSpringen()) return;
+  spiel.letzterIndex = lernIndex;
   mdSpeichern();
   spielZeitStop();
   spiel.helfer = false;
@@ -7063,8 +7153,51 @@ function ratenLaden() {
   }).catch(() => {});
   if (ratenDaten && spielAktiv) spielRender();
 }
+function ratenForm(q) {                               // Frage-Objekt in brauchbarer Form? (f Text, o Liste aus Texten)
+  return !!(q && typeof q === 'object' && typeof q.f === 'string' && q.f.trim() && Array.isArray(q.o) && q.o.length >= 2 && q.o.every(x => typeof x === 'string' || typeof x === 'number'));
+}
 function ratenQuelle(k) {                             // eigene Frage an der Karte hat Vorrang vor raten.json
-  return (k && k.raten && Array.isArray(k.raten.o) && k.raten.o.length >= 2 && k.raten.f) ? k.raten : (k && ratenDaten && ratenDaten[k.id]) || null;
+  if (k && k.raten != null && !ratenForm(k.raten)) kartenWarnung(k, 'raten', k.raten);
+  if (k && ratenForm(k.raten)) return k.raten;
+  const r = k && ratenDaten && ratenDaten[k.id];
+  return ratenForm(r) ? r : null;
+}
+// Gültig für die Raten-Modi: Frage vorhanden und genau 4 Antworten (Englisch: fe/oe, sonst Rückfall auf f/o)
+function ratenGueltig(k) {
+  const q = ratenQuelle(k); if (!q) return false;
+  if (istEn() && typeof q.fe === 'string' && q.fe.trim() && Array.isArray(q.oe) && q.oe.length === 4) return true;
+  return q.o.length === 4;
+}
+// Bekannte Werte für das Sammlungsfeld standardModus → interner Raten-Zustand von MemoDive (spiel.raten: 0 aus, 1 nur diese Karte, 2 immer/∞)
+const STANDARD_MODI = { 'raten-immer': 2 };
+function standardModusFuer(karten) {
+  const ids = [...new Set(karten.map(k => gruppen.find(g => g.id === k.gruppeId)?.sammlungId).filter(Boolean))];
+  if (!ids.length) return null;
+  const werte = new Set(ids.map(id => sammlungen.find(x => x.id === id)?.standardModus || ''));
+  if (werte.size !== 1) return null;                    // unterschiedliche Werte (oder teils ohne Feld): kein Default
+  const w = [...werte][0];
+  return Object.prototype.hasOwnProperty.call(STANDARD_MODI, w) ? STANDARD_MODI[w] : null;
+}
+// Im Raten-Modus Karten ohne gültige Frage überspringen. true = es wurde weitergesprungen bzw. der Modus beendet.
+function spielRatenSpringen() {
+  const aktiv = spiel.raten === 2 || (spiel.raten === 1 && spiel.ratenJoker === lernKarten[lernIndex]?.id);
+  if (!aktiv || !lernKarten.length || ratenGueltig(lernKarten[lernIndex])) return false;
+  if (!lernKarten.some(ratenGueltig)) {                 // gar keine Rate-Karten: Hinweis statt leerem Bildschirm
+    spiel.raten = 0; spiel.ratenJoker = null;
+    toast(t('raten_keine'));
+    return false;
+  }
+  const r = spiel.letzterIndex != null && lernIndex < spiel.letzterIndex ? -1 : 1;
+  const suche = dir => { let j = lernIndex + dir; while (j >= 0 && j < lernKarten.length && !ratenGueltig(lernKarten[j])) j += dir; return j >= 0 && j < lernKarten.length ? j : -1; };
+  let j = suche(r);
+  if (j < 0 && r > 0) { spiel.letzterIndex = lernIndex; zeigeEnde(); return true; }   // nach vorn keine mehr: Runde zu Ende
+  if (j < 0) j = suche(1);
+  if (j < 0) return false;
+  if (spiel.raten === 1) spiel.ratenJoker = lernKarten[j].id;
+  spiel.ratenId = null;
+  lernIndex = j; spiel.letzterIndex = j;
+  zeigeKarte();
+  return true;
 }
 function spielRatenVerfuegbar() {
   return lernKarten.some(k => ratenQuelle(k));
@@ -7159,6 +7292,7 @@ function spielKlick(e) {
     spiel.raten = ((spiel.raten || 0) + 1) % 3;          // 0 aus → 1 nur diese Karte (Joker) → 2 immer
     spiel.ratenJoker = spiel.raten === 1 ? (nameVisible ? 'naechste' : lernKarten[lernIndex]?.id) : null;
     spiel.ratenId = null;
+    if (!nameVisible && spielRatenSpringen()) return;
     spielRender();
     praesiAutofitPlanen();
   } else if (a === 'rate') {
