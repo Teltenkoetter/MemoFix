@@ -60,6 +60,7 @@ Sammlung → Gruppe → Karte (Feld `studenten`)
 9. **Dateibenennung:** `<Thema>_<Jahr>_<Nummer>.json`, z. B. `Vogelarten_2026_01.json`.
 10. **`links`-Format:** Eine Liste aus Strings (`["https://…"]`). Objekte mit `url` und optional `titel` (`[{"titel": "Handbuch", "url": "https://…/handbuch.pdf"}]`) werden ebenfalls angezeigt; der Linktext ist dann `titel` bzw. der Dateiname. Andere Formen werden übersprungen.
 11. **`standardModus` (optional, an der Sammlung):** Legt fest, in welchem Modus MemoDive für diese Sammlung startet. Bekannter Wert: `"raten-immer"` = Raten-Modus dauerhaft (∞). Beispiel: `{ "id": "DE1-RhinoInMind", "name": "DE1 Rhino in Mind", "standardModus": "raten-immer" }`. Umschalten im Spiel bleibt möglich. Unbekannte Werte werden ignoriert. Sind mehrere Sammlungen mit unterschiedlichem (oder fehlendem) `standardModus` ausgewählt, startet MemoDive normal. Im Raten-Modus werden Karten ohne gültiges `raten` (Feld `f` und genau 4 Einträge in `o`) übersprungen; Übersichtskarten ohne `raten` sind also erlaubt.
+12. **`bereich` (optional, an der Sammlung):** Frei benannte Oberkategorie, z. B. `"bereich": "Hochschule"` oder `"Privat"`. In Lernen und Verwaltung lässt sich danach filtern. Weglassen, wenn der Nutzer nichts vorgibt; in der App kann er den Bereich jederzeit selbst setzen.
 
 ### Bilder: vorn oder hinten
 

@@ -153,7 +153,7 @@ const TRANS = {
     toast_kursset_entfernt: (name, n) => `„${name}" entfernt (${n} Karten)`,
     kursset_speicher: (u, q) => `Belegt auf diesem Gerät: ca. ${u} MB${q ? ' von ' + q : ''}`,
     kursset_laedt: (i, n) => n > 1 ? `Lädt Teil ${i}/${n} …` : 'Lädt …',
-    md_titel: '▶ MemoDive fortsetzen?', raten_keine: '🎯 In dieser Auswahl gibt es keine Rate-Fragen. Es geht normal weiter.', karte_fehler: (id) => `Karte fehlerhaft: ${id}`, import_probleme: (n, ids) => `⚠️ ${n} Karte${n !== 1 ? 'n' : ''} mit ungewöhnlichen Feldern (werden trotzdem importiert und sicher angezeigt): ${ids}`, alle_waehlen: 'Alle wählen', keine_waehlen: 'Keine wählen', ml_fortsetzen: 'Fortsetzen', ml_zuletzt: 'Zuletzt genutzt', ml_leer: 'Noch nichts gespeichert. Hier erscheinen deine letzten Auswahlen und angefangene Runden.', ml_karten: (n) => `${n} Karte${n !== 1 ? 'n' : ''}`, ml_lernen: 'Lernen', ml_stand: (l, i, n, d) => `${l} · Karte ${i} von ${n} · ${d}`, ml_version: 'Stand', ml_weg: 'Diese Gruppen gibt es nicht mehr', lst_titel: '▶ Lernen fortsetzen?', md_weiter: (l, i, n, d) => `Fortsetzen: ${l} · Karte ${i} von ${n} · ${d}`, md_neu: 'Neu starten', md_loeschen: 'Stand löschen',
+    md_titel: '▶ MemoDive fortsetzen?', raten_keine: '🎯 In dieser Auswahl gibt es keine Rate-Fragen. Es geht normal weiter.', karte_fehler: (id) => `Karte fehlerhaft: ${id}`, import_probleme: (n, ids) => `⚠️ ${n} Karte${n !== 1 ? 'n' : ''} mit ungewöhnlichen Feldern (werden trotzdem importiert und sicher angezeigt): ${ids}`, alle_waehlen: 'Alle wählen', keine_waehlen: 'Keine wählen', bereich_suche_alle: 'Die Suche durchsucht alle Bereiche.', bereich_leer: 'In diesem Bereich gibt es noch keine Gruppen.', namen_bereich: 'Bereich', namen_bereich_hinweis: 'Frei wählbar, z. B. Hochschule oder Privat. Leer = nur unter „Alle“.', ml_fortsetzen: 'Fortsetzen', ml_zuletzt: 'Zuletzt genutzt', ml_leer: 'Noch nichts gespeichert. Hier erscheinen deine letzten Auswahlen und angefangene Runden.', ml_karten: (n) => `${n} Karte${n !== 1 ? 'n' : ''}`, ml_lernen: 'Lernen', ml_stand: (l, i, n, d) => `${l} · Karte ${i} von ${n} · ${d}`, ml_version: 'Stand', ml_weg: 'Diese Gruppen gibt es nicht mehr', lst_titel: '▶ Lernen fortsetzen?', md_weiter: (l, i, n, d) => `Fortsetzen: ${l} · Karte ${i} von ${n} · ${d}`, md_neu: 'Neu starten', md_loeschen: 'Stand löschen',
     md_entfallen: (n) => `${n} Karte${n !== 1 ? 'n' : ''} gibt es nicht mehr und ${n !== 1 ? 'wurden' : 'wurde'} übersprungen`,
     pw_titel: '🔒 Passwort für dieses Set', pw_text: (n) => `„${n}“ ist passwortgeschützt. Das Passwort hast du von der Kursleitung bekommen.`,
     pw_label: 'Passwort', pw_merken: 'Auf diesem Gerät merken (damit Updates ohne neue Eingabe laufen)', pw_ok: 'Entsperren', pw_abbrechen: 'Abbrechen',
@@ -419,7 +419,7 @@ const TRANS = {
     toast_kursset_entfernt: (name, n) => `"${name}" removed (${n} cards)`,
     kursset_speicher: (u, q) => `Used on this device: approx. ${u} MB${q ? ' of ' + q : ''}`,
     kursset_laedt: (i, n) => n > 1 ? `Loading part ${i}/${n} …` : 'Loading …',
-    md_titel: '▶ Continue MemoDive?', raten_keine: '🎯 This selection has no guessing questions. Continuing normally.', karte_fehler: (id) => `Faulty card: ${id}`, import_probleme: (n, ids) => `⚠️ ${n} card${n !== 1 ? 's' : ''} with unusual fields (imported anyway and shown safely): ${ids}`, alle_waehlen: 'Select all', keine_waehlen: 'Select none', ml_fortsetzen: 'Continue', ml_zuletzt: 'Recently used', ml_leer: 'Nothing saved yet. Your latest selections and unfinished rounds will show up here.', ml_karten: (n) => `${n} card${n !== 1 ? 's' : ''}`, ml_lernen: 'Learn', ml_stand: (l, i, n, d) => `${l} · card ${i} of ${n} · ${d}`, ml_version: 'Version', ml_weg: 'These groups no longer exist', lst_titel: '▶ Continue learning?', md_weiter: (l, i, n, d) => `Continue: ${l} · card ${i} of ${n} · ${d}`, md_neu: 'Start over', md_loeschen: 'Delete progress',
+    md_titel: '▶ Continue MemoDive?', raten_keine: '🎯 This selection has no guessing questions. Continuing normally.', karte_fehler: (id) => `Faulty card: ${id}`, import_probleme: (n, ids) => `⚠️ ${n} card${n !== 1 ? 's' : ''} with unusual fields (imported anyway and shown safely): ${ids}`, alle_waehlen: 'Select all', keine_waehlen: 'Select none', bereich_suche_alle: 'Search covers all areas.', bereich_leer: 'No groups in this area yet.', namen_bereich: 'Area', namen_bereich_hinweis: 'Free to choose, e.g. University or Private. Empty = only under “All”.', ml_fortsetzen: 'Continue', ml_zuletzt: 'Recently used', ml_leer: 'Nothing saved yet. Your latest selections and unfinished rounds will show up here.', ml_karten: (n) => `${n} card${n !== 1 ? 's' : ''}`, ml_lernen: 'Learn', ml_stand: (l, i, n, d) => `${l} · card ${i} of ${n} · ${d}`, ml_version: 'Version', ml_weg: 'These groups no longer exist', lst_titel: '▶ Continue learning?', md_weiter: (l, i, n, d) => `Continue: ${l} · card ${i} of ${n} · ${d}`, md_neu: 'Start over', md_loeschen: 'Delete progress',
     md_entfallen: (n) => `${n} card${n !== 1 ? 's' : ''} no longer exist${n !== 1 ? '' : 's'} and ${n !== 1 ? 'were' : 'was'} skipped`,
     pw_titel: '🔒 Password for this set', pw_text: (n) => `"${n}" is password protected. You received the password from your instructor.`,
     pw_label: 'Password', pw_merken: 'Remember on this device (so updates need no new entry)', pw_ok: 'Unlock', pw_abbrechen: 'Cancel',
@@ -602,7 +602,7 @@ function applyTranslations() {
   setPH('karte-edit-merke', t('merke_ph'));
   document.getElementById('karte-edit-en-summary').innerHTML = t('en_summary');
   [['l-name-en','l_name_en'],['l-vorderseite-en','l_vorderseite_en'],['l-notiz-en','l_notiz_en'],['l-merke-en','l_merke_en'],
-   ['namen-de-l','namen_de'],['namen-en-l','namen_en'],['namen-zweisprachig-l','namen_zweisprachig'],['btn-namen-save','speichern_btn']]
+   ['namen-de-l','namen_de'],['namen-en-l','namen_en'],['namen-zweisprachig-l','namen_zweisprachig'],['namen-bereich-l','namen_bereich'],['namen-bereich-hinweis','namen_bereich_hinweis'],['btn-namen-save','speichern_btn']]
     .forEach(([id, k]) => { const el = document.getElementById(id); if (el) el.textContent = t(k); });
   setPH('input-merke', t('merke_ph'));
   ['karte-edit-merke', 'input-merke'].forEach(id => {
@@ -1610,6 +1610,36 @@ function saveOpenSammlungen() {
 function ladeOpenSammlungen() {
   try { const s = localStorage.getItem('openSammlungen'); if (s) JSON.parse(s).forEach(id => openSammlungen.add(id)); } catch(e) {}
 }
+// ── Bereiche: frei benennbare Oberkategorien für Sammlungen (z. B. Hochschule, Privat). Filter gilt für Lernen und Verwaltung. ──
+const BEREICH_KEY = 'memoBereich';
+const bereichNorm = b => String(b || '').trim();
+function alleBereiche() {
+  const m = new Map();
+  for (const sam of sammlungen) { const b = bereichNorm(sam.bereich); if (b && !m.has(b.toLowerCase())) m.set(b.toLowerCase(), b); }
+  return [...m.values()].sort((a, b) => a.localeCompare(b, 'de'));
+}
+function bereichAktiv() {
+  let b = ''; try { b = localStorage.getItem(BEREICH_KEY) || ''; } catch (_) {}
+  return alleBereiche().find(x => x.toLowerCase() === b.toLowerCase()) || '';   // gelöschter Bereich: zurück zu Alle
+}
+function setBereich(b) { try { localStorage.setItem(BEREICH_KEY, b || ''); } catch (_) {} }
+function bereichPasst(sam) { const a = bereichAktiv(); return !a || bereichNorm(sam.bereich).toLowerCase() === a.toLowerCase(); }
+function bereichLeisteHtml() {
+  const liste = alleBereiche(); if (!liste.length) return '';
+  const a = bereichAktiv().toLowerCase();
+  return [['', t('alle')], ...liste.map(b => [b, b])].map(([w, txt]) =>
+    `<button type="button" class="bereich-chip${w.toLowerCase() === a ? ' aktiv' : ''}" data-bereich="${esc(w)}" aria-pressed="${w.toLowerCase() === a}">${esc(txt)}</button>`).join('');
+}
+function renderBereichLeisten() {
+  const html = bereichLeisteHtml();
+  ['bereich-lernen', 'bereich-verwaltung'].forEach(id => { const el = document.getElementById(id); if (!el) return; el.innerHTML = html; el.classList.toggle('hidden', !html); });
+}
+['bereich-lernen', 'bereich-verwaltung'].forEach(id => document.getElementById(id)?.addEventListener('click', e => {
+  const b = e.target.closest('[data-bereich]'); if (!b) return;
+  setBereich(b.dataset.bereich);
+  renderVerwaltung(); renderLernAuswahl();
+}));
+
 function getSortierteSammlungen() {
   if (!sammlungenReihenfolge.length) return [...sammlungen];
   const ordered = [];
@@ -2439,7 +2469,9 @@ function renderVerwaltung() {
 }
 
 function _renderVerwaltung() {
-  const sortierteSammlungen = getSortierteSammlungen();
+  renderBereichLeisten();
+  const sortierteSammlungen = getSortierteSammlungen().filter(bereichPasst);
+  const nurBereich = !!bereichAktiv();
 
   // ── Badges ───────────────────────────────────────────
   document.getElementById('sammlungen-badge').textContent = sammlungen.length;
@@ -2470,9 +2502,9 @@ function _renderVerwaltung() {
     keinSammlHinweis.classList.add('hidden');
     const gefiltert = getGefilterteStudenten();
     keinKarteHinweis.classList.toggle('hidden', gefiltert.length > 0);
-    container.innerHTML = gefiltert.length
+    container.innerHTML = (nurBereich ? `<p class="bereich-suche-hinweis">${esc(t('bereich_suche_alle'))}</p>` : '') + (gefiltert.length
       ? gefiltert.map(s => karteItemHtml(s, 0, 1)).join('')
-      : `<p class="hinweis" style="padding:0.5rem 0">${t('keine_karten_gefunden')}</p>`;
+      : `<p class="hinweis" style="padding:0.5rem 0">${t('keine_karten_gefunden')}</p>`);
     return;
   }
 
@@ -2560,8 +2592,8 @@ function _renderVerwaltung() {
     </div>`;
   });
 
-  // ── Orphan-Gruppen ───────────────────────────────────
-  const orphanGs = gruppen.filter(g => !g.sammlungId || !sammlungen.find(s => s.id === g.sammlungId));
+  // ── Orphan-Gruppen (nur unter „Alle“) ────────────────
+  const orphanGs = nurBereich ? [] : gruppen.filter(g => !g.sammlungId || !sammlungen.find(s => s.id === g.sammlungId));
   if (orphanGs.length) {
     const isOpen = openSammlungen.has('__orphan__');
     const orphanGruppenHtml = orphanGs.map((g, gi) => {
@@ -2618,7 +2650,8 @@ function renderLernAuswahl() {
     document.getElementById('btn-lernen-start').disabled = true;
     return;
   }
-  const sortierteSammlungen = getSortierteSammlungen();
+  renderBereichLeisten();
+  const sortierteSammlungen = getSortierteSammlungen().filter(bereichPasst);
   let html = '';
 
   function lernGruppenHtml(gs, showIcon = true) {
@@ -2666,7 +2699,7 @@ function renderLernAuswahl() {
     </div>`;
   });
   // Orphan-Gruppen
-  const orphans = gruppen.filter(g => !g.sammlungId || !sammlungen.find(s => s.id === g.sammlungId));
+  const orphans = bereichAktiv() ? [] : gruppen.filter(g => !g.sammlungId || !sammlungen.find(s => s.id === g.sammlungId));   // nur unter „Alle“
   if (orphans.length) {
     const isOpen = openLernSammlungen.has('__orphan__');
     html += `<div class="lern-sammlung-section">
@@ -2679,7 +2712,7 @@ function renderLernAuswahl() {
       </div>
     </div>`;
   }
-  container.innerHTML = html;
+  container.innerHTML = html || `<p class="hinweis">${esc(t('bereich_leer'))}</p>`;
   // Gespeicherte Gruppenauswahl wiederherstellen
   try {
     const saved = JSON.parse(localStorage.getItem('memoLernGids') || '[]');
@@ -2701,7 +2734,10 @@ function getSelectedGids() {
   return [...document.querySelectorAll('.gruppe-check-item.selected')].map(el => el.dataset.gid);
 }
 function saveLernSelection() {
-  localStorage.setItem('memoLernGids', JSON.stringify(getSelectedGids()));
+  // Gruppen aus gerade ausgeblendeten Bereichen bleiben gewählt und erscheinen wieder, wenn der Bereich offen ist
+  let alt = []; try { alt = JSON.parse(localStorage.getItem('memoLernGids') || '[]'); } catch (_) {}
+  const sichtbar = new Set([...document.querySelectorAll('.gruppe-check-item')].map(el => el.dataset.gid));
+  localStorage.setItem('memoLernGids', JSON.stringify([...alt.filter(g => !sichtbar.has(g)), ...getSelectedGids()]));
 }
 
 function updateLernAlleWaehlen() {
@@ -3749,6 +3785,7 @@ async function ladeKursset(set, opt = {}) {
       ['name_en', 'zweisprachig_inhalt', 'standardModus'].forEach(f => { if (sam[f] != null) enS[f] = sam[f]; });
       const marke = { kurssetId: set.id, kurssetHash: set.hash || '', kurssetStand: set.stand || '' };
       const samRec = vorh ? { ...vorh, name: sam.name, ...enS, ...marke } : { ...sam, ...marke };
+      if (!bereichNorm(samRec.bereich)) { const b = bereichNorm(sam.bereich) || bereichNorm((set.pfad || [])[0]); if (b) samRec.bereich = b; }
       if (sam.standardModus == null) delete samRec.standardModus;   // das Kursset bestimmt den Standard-Modus
       delete samRec.kurssetEntfernt;
       await dbPut('sammlungen', samRec);
@@ -4018,9 +4055,16 @@ function oeffneNamenModal(typ, id) {
   document.getElementById('namen-en').value = obj.name_en || '';
   document.getElementById('namen-zweisprachig').checked = !!obj.zweisprachig_inhalt;
   document.getElementById('namen-zweisprachig-zeile').classList.toggle('hidden', typ !== 'sammlung');
+  document.getElementById('namen-bereich-zeile').classList.toggle('hidden', typ !== 'sammlung');
+  document.getElementById('namen-bereich').value = typ === 'sammlung' ? bereichNorm(obj.bereich) : '';
+  document.getElementById('bereich-vorschlaege').innerHTML = alleBereiche().map(b => `<option value="${esc(b)}"></option>`).join('');
+  document.getElementById('namen-bereich-chips').innerHTML = alleBereiche().map(b => `<button type="button" class="bereich-chip klein" data-setze-bereich="${esc(b)}">${esc(b)}</button>`).join('');
   document.getElementById('namen-modal').classList.remove('hidden');
   setTimeout(() => { const i = document.getElementById('namen-de'); i.focus(); i.select(); }, 80);
 }
+document.getElementById('namen-bereich-chips')?.addEventListener('click', e => {
+  const b = e.target.closest('[data-setze-bereich]'); if (b) document.getElementById('namen-bereich').value = b.dataset.setzeBereich;
+});
 function schliesseNamenModal() {
   document.getElementById('namen-modal').classList.add('hidden');
   namenModalCtx = null;
@@ -4039,6 +4083,11 @@ document.getElementById('btn-namen-save').addEventListener('click', async () => 
   if (typ === 'sammlung') {
     if (document.getElementById('namen-zweisprachig').checked) obj.zweisprachig_inhalt = true;
     else delete obj.zweisprachig_inhalt;
+    // Bereich: gleiche Schreibweise wie ein vorhandener Bereich übernehmen (kein „Privat“ und „privat“ nebeneinander)
+    let b = bereichNorm(document.getElementById('namen-bereich').value);
+    const gleich = alleBereiche().find(x => x.toLowerCase() === b.toLowerCase());
+    if (gleich) b = gleich;
+    if (b) obj.bereich = b; else delete obj.bereich;
   }
   await dbPut(typ === 'sammlung' ? 'sammlungen' : 'gruppen', obj);
   schliesseNamenModal();
@@ -4052,6 +4101,7 @@ document.getElementById('btn-sammlung-add').addEventListener('click', async () =
   const name  = input.value.trim();
   if (!name) return;
   const sam = { id: 'sammlung-' + Date.now(), name, farbe: naechsteFarbe(), erstellt: new Date().toISOString() };
+  if (bereichAktiv()) sam.bereich = bereichAktiv();   // sonst verschwände sie sofort aus der gefilterten Ansicht
   await dbPut('sammlungen', sam);
   sammlungen.push(sam);
   openSammlungen.add(sam.id);
@@ -5901,7 +5951,7 @@ document.getElementById('btn-import-start').addEventListener('click', async () =
       for (const sam of (importDatenBuffer.sammlungen || [])) {
         const vorh = sammlungen.find(x => x.id === sam.id);
         if (!vorh) { await dbPut('sammlungen', sam); continue; }
-        const m = ergaenzeEnFelder(vorh, sam, ['name_en', 'zweisprachig_inhalt', 'standardModus']);
+        const m = ergaenzeEnFelder(vorh, sam, ['name_en', 'zweisprachig_inhalt', 'standardModus', 'bereich']);
         if (m) await dbPut('sammlungen', m);
       }
       for (const importGruppe of importDatenBuffer.gruppen) {

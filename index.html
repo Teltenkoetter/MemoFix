@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <title>MemoFix</title>
-  <link rel="stylesheet" href="style.css?v=110">
+  <link rel="stylesheet" href="style.css?v=111">
 </head>
 <body>
 
@@ -194,6 +194,13 @@
           <label for="namen-en" id="namen-en-l">Name (EN)</label>
           <input type="text" id="namen-en" maxlength="60">
         </div>
+        <div class="form-group hidden" id="namen-bereich-zeile">
+          <label for="namen-bereich" id="namen-bereich-l">Bereich</label>
+          <input type="text" id="namen-bereich" list="bereich-vorschlaege" maxlength="40" autocomplete="off" placeholder="z. B. Hochschule, Privat">
+          <datalist id="bereich-vorschlaege"></datalist>
+          <div class="bereich-chips-klein" id="namen-bereich-chips"></div>
+          <p class="form-hinweis" id="namen-bereich-hinweis">Frei wählbar, z. B. Hochschule oder Privat. Leer = nur unter „Alle“.</p>
+        </div>
         <label class="check-zeile hidden" id="namen-zweisprachig-zeile">
           <input type="checkbox" id="namen-zweisprachig">
           <span id="namen-zweisprachig-l">Inhalt ist bereits zweisprachig (Sprachschalter ändert die Karten nicht)</span>
@@ -360,6 +367,7 @@
           <span id="karten-gesamt" class="badge">0</span>
           <button id="btn-toggle-alle-gruppen" class="btn-gruppen-toggle">Alle öffnen</button>
         </div>
+        <div class="bereich-leiste hidden" id="bereich-verwaltung" role="group" aria-label="Bereich"></div>
         <div class="karten-filter">
           <div class="suche-wrap">
             <input type="text" id="input-karten-suche" placeholder="🔍 Karten suchen…" class="karten-suche">
@@ -450,6 +458,7 @@
       <div id="lernen-auswahl">
         <div class="card">
           <div class="card-header" id="lernen-auswahl-header"><h2>Gruppen auswählen</h2><button id="btn-lern-alle-waehlen" class="btn-gruppen-toggle" type="button">Alle wählen</button><button id="btn-lern-toggle-alle" class="btn-gruppen-toggle" type="button">Alle öffnen</button></div>
+          <div class="bereich-leiste hidden" id="bereich-lernen" role="group" aria-label="Bereich"></div>
           <div id="gruppen-checkboxen" class="gruppen-checkboxen"></div>
           <div class="selection-actions">
             <button id="btn-alle-waehlen" class="btn-secondary">Alle</button>
@@ -835,6 +844,6 @@
     <div id="video-overlay-title" class="video-overlay-title"></div>
   </div>
 
-  <script src="app.js?v=150"></script>
+  <script src="app.js?v=151"></script>
 </body>
 </html>

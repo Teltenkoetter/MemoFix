@@ -2818,3 +2818,17 @@ header h1.logo-klick:focus-visible { outline: 2px solid var(--accent, currentCol
 #btn-lern-alle-waehlen.hidden { display: none; }
 /* Import: Hinweis auf Karten mit ungewöhnlichen Feldern */
 .import-probleme { margin: 0.6rem 0 0; font-size: 0.78rem; line-height: 1.45; color: #e2b04a; }
+
+/* Bereiche: Filterleiste über den Sammlungen (Lernen und Verwaltung) */
+.bereich-leiste { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.8rem; }
+.bereich-leiste.hidden { display: none; }
+.bereich-chip {
+  padding: 0.35rem 0.8rem; border-radius: 999px; cursor: pointer; font-family: inherit;
+  font-size: 0.8rem; font-weight: 600; color: var(--text-dim);
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+}
+.bereich-chip.aktiv { background: rgba(255,255,255,0.88); border-color: rgba(255,255,255,0.5); color: #111; }
+.bereich-chip.klein { padding: 0.2rem 0.6rem; font-size: 0.72rem; }
+.bereich-chips-klein { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.45rem; }
+.bereich-chips-klein:empty { display: none; }
+.bereich-suche-hinweis { font-size: 0.75rem; color: var(--muted); margin: 0 0 0.5rem; }
