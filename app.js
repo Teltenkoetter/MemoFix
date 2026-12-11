@@ -153,7 +153,7 @@ const TRANS = {
     toast_kursset_entfernt: (name, n) => `„${name}" entfernt (${n} Karten)`,
     kursset_speicher: (u, q) => `Belegt auf diesem Gerät: ca. ${u} MB${q ? ' von ' + q : ''}`,
     kursset_laedt: (i, n) => n > 1 ? `Lädt Teil ${i}/${n} …` : 'Lädt …',
-    md_titel: '▶ MemoDive fortsetzen?', raten_keine: '🎯 In dieser Auswahl gibt es keine Rate-Fragen. Es geht normal weiter.', karte_fehler: (id) => `Karte fehlerhaft: ${id}`, import_probleme: (n, ids) => `⚠️ ${n} Karte${n !== 1 ? 'n' : ''} mit ungewöhnlichen Feldern (werden trotzdem importiert und sicher angezeigt): ${ids}`, alle_waehlen: 'Alle wählen', keine_waehlen: 'Keine wählen', bereich_suche_alle: 'Die Suche durchsucht alle Bereiche.', bereich_leer: 'In diesem Bereich gibt es noch keine Gruppen.', namen_bereich: 'Bereich', namen_bereich_hinweis: 'Frei wählbar, z. B. Hochschule oder Privat. Leer = nur unter „Alle“.', ml_fortsetzen: 'Fortsetzen', ml_zuletzt: 'Zuletzt genutzt', ml_leer: 'Noch nichts gespeichert. Hier erscheinen deine letzten Auswahlen und angefangene Runden.', ml_karten: (n) => `${n} Karte${n !== 1 ? 'n' : ''}`, ml_lernen: 'Lernen', ml_stand: (l, i, n, d) => `${l} · Karte ${i} von ${n} · ${d}`, ml_version: 'Stand', ml_weg: 'Diese Gruppen gibt es nicht mehr', lst_titel: '▶ Lernen fortsetzen?', md_weiter: (l, i, n, d) => `Fortsetzen: ${l} · Karte ${i} von ${n} · ${d}`, md_neu: 'Neu starten', md_loeschen: 'Stand löschen',
+    md_titel: '▶ MemoDive fortsetzen?', raten_keine: '🎯 In dieser Auswahl gibt es keine Rate-Fragen. Es geht normal weiter.', karte_fehler: (id) => `Karte fehlerhaft: ${id}`, import_probleme: (n, ids) => `⚠️ ${n} Karte${n !== 1 ? 'n' : ''} mit ungewöhnlichen Feldern (werden trotzdem importiert und sicher angezeigt): ${ids}`, alle_waehlen: 'Alle wählen', keine_waehlen: 'Keine wählen', bereich_suche_alle: 'Die Suche durchsucht alle Bereiche.', bereich_ohne: 'Ohne Bereich', bereich_leer: 'In diesem Bereich gibt es noch keine Gruppen.', namen_bereich: 'Bereich', namen_bereich_hinweis: 'Frei wählbar, z. B. Hochschule oder Privat. Leer = unter „Ohne Bereich“.', ml_fortsetzen: 'Fortsetzen', ml_zuletzt: 'Zuletzt genutzt', ml_leer: 'Noch nichts gespeichert. Hier erscheinen deine letzten Auswahlen und angefangene Runden.', ml_karten: (n) => `${n} Karte${n !== 1 ? 'n' : ''}`, ml_lernen: 'Lernen', ml_stand: (l, i, n, d) => `${l} · Karte ${i} von ${n} · ${d}`, ml_version: 'Stand', ml_weg: 'Diese Gruppen gibt es nicht mehr', lst_titel: '▶ Lernen fortsetzen?', md_weiter: (l, i, n, d) => `Fortsetzen: ${l} · Karte ${i} von ${n} · ${d}`, md_neu: 'Neu starten', md_loeschen: 'Stand löschen',
     md_entfallen: (n) => `${n} Karte${n !== 1 ? 'n' : ''} gibt es nicht mehr und ${n !== 1 ? 'wurden' : 'wurde'} übersprungen`,
     pw_titel: '🔒 Passwort für dieses Set', pw_text: (n) => `„${n}“ ist passwortgeschützt. Das Passwort hast du von der Kursleitung bekommen.`,
     pw_label: 'Passwort', pw_merken: 'Auf diesem Gerät merken (damit Updates ohne neue Eingabe laufen)', pw_ok: 'Entsperren', pw_abbrechen: 'Abbrechen',
@@ -419,7 +419,7 @@ const TRANS = {
     toast_kursset_entfernt: (name, n) => `"${name}" removed (${n} cards)`,
     kursset_speicher: (u, q) => `Used on this device: approx. ${u} MB${q ? ' of ' + q : ''}`,
     kursset_laedt: (i, n) => n > 1 ? `Loading part ${i}/${n} …` : 'Loading …',
-    md_titel: '▶ Continue MemoDive?', raten_keine: '🎯 This selection has no guessing questions. Continuing normally.', karte_fehler: (id) => `Faulty card: ${id}`, import_probleme: (n, ids) => `⚠️ ${n} card${n !== 1 ? 's' : ''} with unusual fields (imported anyway and shown safely): ${ids}`, alle_waehlen: 'Select all', keine_waehlen: 'Select none', bereich_suche_alle: 'Search covers all areas.', bereich_leer: 'No groups in this area yet.', namen_bereich: 'Area', namen_bereich_hinweis: 'Free to choose, e.g. University or Private. Empty = only under “All”.', ml_fortsetzen: 'Continue', ml_zuletzt: 'Recently used', ml_leer: 'Nothing saved yet. Your latest selections and unfinished rounds will show up here.', ml_karten: (n) => `${n} card${n !== 1 ? 's' : ''}`, ml_lernen: 'Learn', ml_stand: (l, i, n, d) => `${l} · card ${i} of ${n} · ${d}`, ml_version: 'Version', ml_weg: 'These groups no longer exist', lst_titel: '▶ Continue learning?', md_weiter: (l, i, n, d) => `Continue: ${l} · card ${i} of ${n} · ${d}`, md_neu: 'Start over', md_loeschen: 'Delete progress',
+    md_titel: '▶ Continue MemoDive?', raten_keine: '🎯 This selection has no guessing questions. Continuing normally.', karte_fehler: (id) => `Faulty card: ${id}`, import_probleme: (n, ids) => `⚠️ ${n} card${n !== 1 ? 's' : ''} with unusual fields (imported anyway and shown safely): ${ids}`, alle_waehlen: 'Select all', keine_waehlen: 'Select none', bereich_suche_alle: 'Search covers all areas.', bereich_ohne: 'No area', bereich_leer: 'No groups in this area yet.', namen_bereich: 'Area', namen_bereich_hinweis: 'Free to choose, e.g. University or Private. Empty = under “No area”.', ml_fortsetzen: 'Continue', ml_zuletzt: 'Recently used', ml_leer: 'Nothing saved yet. Your latest selections and unfinished rounds will show up here.', ml_karten: (n) => `${n} card${n !== 1 ? 's' : ''}`, ml_lernen: 'Learn', ml_stand: (l, i, n, d) => `${l} · card ${i} of ${n} · ${d}`, ml_version: 'Version', ml_weg: 'These groups no longer exist', lst_titel: '▶ Continue learning?', md_weiter: (l, i, n, d) => `Continue: ${l} · card ${i} of ${n} · ${d}`, md_neu: 'Start over', md_loeschen: 'Delete progress',
     md_entfallen: (n) => `${n} card${n !== 1 ? 's' : ''} no longer exist${n !== 1 ? '' : 's'} and ${n !== 1 ? 'were' : 'was'} skipped`,
     pw_titel: '🔒 Password for this set', pw_text: (n) => `"${n}" is password protected. You received the password from your instructor.`,
     pw_label: 'Password', pw_merken: 'Remember on this device (so updates need no new entry)', pw_ok: 'Unlock', pw_abbrechen: 'Cancel',
@@ -1611,7 +1611,7 @@ function ladeOpenSammlungen() {
   try { const s = localStorage.getItem('openSammlungen'); if (s) JSON.parse(s).forEach(id => openSammlungen.add(id)); } catch(e) {}
 }
 // ── Bereiche: frei benennbare Oberkategorien für Sammlungen (z. B. Hochschule, Privat). Filter gilt für Lernen und Verwaltung. ──
-const BEREICH_KEY = 'memoBereich';
+const BEREICH_KEY = 'memoBereich', BEREICH_OHNE = '__ohne__';   // „Ohne Bereich“: alles, was noch nicht zugewiesen ist
 const bereichNorm = b => String(b || '').trim();
 function alleBereiche() {
   const m = new Map();
@@ -1620,14 +1620,24 @@ function alleBereiche() {
 }
 function bereichAktiv() {
   let b = ''; try { b = localStorage.getItem(BEREICH_KEY) || ''; } catch (_) {}
+  if (b === BEREICH_OHNE) return alleBereiche().length && hatOhneBereich() ? BEREICH_OHNE : '';
   return alleBereiche().find(x => x.toLowerCase() === b.toLowerCase()) || '';   // gelöschter Bereich: zurück zu Alle
 }
+function hatOhneBereich() {
+  return sammlungen.some(x => !bereichNorm(x.bereich)) || gruppen.some(g => !g.sammlungId || !sammlungen.find(x => x.id === g.sammlungId));
+}
+function bereichZeigtOrphans() { const a = bereichAktiv(); return !a || a === BEREICH_OHNE; }
 function setBereich(b) { try { localStorage.setItem(BEREICH_KEY, b || ''); } catch (_) {} }
-function bereichPasst(sam) { const a = bereichAktiv(); return !a || bereichNorm(sam.bereich).toLowerCase() === a.toLowerCase(); }
+function bereichPasst(sam) {
+  const a = bereichAktiv();
+  if (!a) return true;
+  if (a === BEREICH_OHNE) return !bereichNorm(sam.bereich);
+  return bereichNorm(sam.bereich).toLowerCase() === a.toLowerCase();
+}
 function bereichLeisteHtml() {
   const liste = alleBereiche(); if (!liste.length) return '';
   const a = bereichAktiv().toLowerCase();
-  return [['', t('alle')], ...liste.map(b => [b, b])].map(([w, txt]) =>
+  return [['', t('alle')], ...liste.map(b => [b, b]), ...(hatOhneBereich() ? [[BEREICH_OHNE, t('bereich_ohne')]] : [])].map(([w, txt]) =>
     `<button type="button" class="bereich-chip${w.toLowerCase() === a ? ' aktiv' : ''}" data-bereich="${esc(w)}" aria-pressed="${w.toLowerCase() === a}">${esc(txt)}</button>`).join('');
 }
 function renderBereichLeisten() {
@@ -2593,7 +2603,7 @@ function _renderVerwaltung() {
   });
 
   // ── Orphan-Gruppen (nur unter „Alle“) ────────────────
-  const orphanGs = nurBereich ? [] : gruppen.filter(g => !g.sammlungId || !sammlungen.find(s => s.id === g.sammlungId));
+  const orphanGs = !bereichZeigtOrphans() ? [] : gruppen.filter(g => !g.sammlungId || !sammlungen.find(s => s.id === g.sammlungId));
   if (orphanGs.length) {
     const isOpen = openSammlungen.has('__orphan__');
     const orphanGruppenHtml = orphanGs.map((g, gi) => {
@@ -2699,7 +2709,7 @@ function renderLernAuswahl() {
     </div>`;
   });
   // Orphan-Gruppen
-  const orphans = bereichAktiv() ? [] : gruppen.filter(g => !g.sammlungId || !sammlungen.find(s => s.id === g.sammlungId));   // nur unter „Alle“
+  const orphans = !bereichZeigtOrphans() ? [] : gruppen.filter(g => !g.sammlungId || !sammlungen.find(s => s.id === g.sammlungId));   // nur unter „Alle“
   if (orphans.length) {
     const isOpen = openLernSammlungen.has('__orphan__');
     html += `<div class="lern-sammlung-section">
@@ -4101,7 +4111,7 @@ document.getElementById('btn-sammlung-add').addEventListener('click', async () =
   const name  = input.value.trim();
   if (!name) return;
   const sam = { id: 'sammlung-' + Date.now(), name, farbe: naechsteFarbe(), erstellt: new Date().toISOString() };
-  if (bereichAktiv()) sam.bereich = bereichAktiv();   // sonst verschwände sie sofort aus der gefilterten Ansicht
+  if (bereichAktiv() && bereichAktiv() !== BEREICH_OHNE) sam.bereich = bereichAktiv();   // sonst verschwände sie sofort aus der gefilterten Ansicht
   await dbPut('sammlungen', sam);
   sammlungen.push(sam);
   openSammlungen.add(sam.id);
