@@ -1,0 +1,1480 @@
+{
+  "version": 2,
+  "exportiert": "2026-12-11T19:02:29.700463+00:00",
+  "sammlungen": [
+    {
+      "id": "DE1-RhinoInMind",
+      "name": "DE1 Rhino in Mind",
+      "name_en": "DE1 Rhino in Mind",
+      "standardModus": "raten-immer",
+      "erstellt": "2026-12-11T19:02:29.700463+00:00"
+    }
+  ],
+  "gruppen": [
+    {
+      "id": "DE1-RiM-01-2Dto3D",
+      "sammlungId": "DE1-RhinoInMind",
+      "name": "2D → 3D",
+      "name_en": "2D → 3D",
+      "erstellt": "2026-12-11T19:02:29.700463+00:00"
+    },
+    {
+      "id": "DE1-RiM-02-Planar",
+      "sammlungId": "DE1-RhinoInMind",
+      "name": "Planar & Subtraktion",
+      "name_en": "Planar & subtraction",
+      "erstellt": "2026-12-11T19:02:29.700463+00:00"
+    },
+    {
+      "id": "DE1-RiM-03-Freiform",
+      "sammlungId": "DE1-RhinoInMind",
+      "name": "Freiform",
+      "name_en": "Freeform",
+      "erstellt": "2026-12-11T19:02:29.700463+00:00"
+    },
+    {
+      "id": "DE1-RiM-04-Transform",
+      "sammlungId": "DE1-RhinoInMind",
+      "name": "Ausrichten & Transformieren",
+      "name_en": "Orient & transform",
+      "erstellt": "2026-12-11T19:02:29.700463+00:00"
+    },
+    {
+      "id": "DE1-RiM-05-Fertigung",
+      "sammlungId": "DE1-RhinoInMind",
+      "name": "3D → 2D & Fertigung",
+      "name_en": "3D → 2D & fabrication",
+      "erstellt": "2026-12-11T19:02:29.700463+00:00"
+    },
+    {
+      "id": "DE1-RiM-06-Diagnose",
+      "sammlungId": "DE1-RhinoInMind",
+      "name": "Diagnose",
+      "name_en": "Diagnosis",
+      "erstellt": "2026-12-11T19:02:29.700463+00:00"
+    },
+    {
+      "id": "DE1-RiM-07-Horizont",
+      "sammlungId": "DE1-RhinoInMind",
+      "name": "Horizont",
+      "name_en": "Horizon",
+      "erstellt": "2026-12-11T19:02:29.700463+00:00"
+    }
+  ],
+  "studenten": [
+    {
+      "id": "DE1-RiM-01-2Dto3D-00",
+      "gruppeId": "DE1-RiM-01-2Dto3D",
+      "modus": "text",
+      "name": "Übersicht: 2D → 3D",
+      "name_en": "Overview: 2D → 3D",
+      "vorderseite": "Modellieren wie Kopfrechnen: erst denken, dann klicken oder prompten.",
+      "vorderseite_en": "Modelling like mental arithmetic: think first, then click or prompt.",
+      "notiz": "**Leitfrage:**\nWelcher Zustand liegt vor, welcher ist das Ziel?\n\n**Zustände prüfen:**\n- Kurve offen oder geschlossen?\n- Planar oder räumlich?\n- Ziel Fläche oder Solid?\n\n**Kartenaufbau:**\n- Weg A und Weg B als Befehlskette\n- Wann welcher Weg\n- Typische Falle\n- Prompt-Check für die KI\n\n**Regel:**\nWeg A nutzt nur Befehle aus DE1 Rhino Commands. Neue Befehle sind mit „Horizont:“ markiert.",
+      "notiz_en": "**Key question:**\nWhat is the current state, what is the target state?\n\n**Check the state:**\n- Curve open or closed?\n- Planar or spatial?\n- Target surface or solid?\n\n**Card structure:**\n- Route A and route B as command chain\n- When to use which\n- Typical trap\n- Prompt check for the AI\n\n**Rule:**\nRoute A only uses commands from DE1 Rhino Commands. New commands are marked “Horizon:”.",
+      "merke": "Wer die Befehlskette benennen kann, kann die KI präzise steuern und ihr Ergebnis prüfen.",
+      "merke_en": "If you can name the command chain, you can steer the AI precisely and check its result.",
+      "links": [
+        "https://www.designstrategies.org/rhino-cheatsheet_de1/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00"
+    },
+    {
+      "id": "DE1-RiM-01-2Dto3D-01",
+      "gruppeId": "DE1-RiM-01-2Dto3D",
+      "modus": "text",
+      "name": "Platte mit Aussparungen",
+      "name_en": "Panel with cut-outs",
+      "vorderseite": "DXF-Kontur einer Tischplatte mit zwei Kabeldurchlässen: Wie wird daraus eine 25 mm Platte mit Löchern?",
+      "vorderseite_en": "DXF outline of a table top with two cable outlets: how do you turn it into a 25 mm panel with holes?",
+      "notiz": "**Weg A:**\nAußen- und Innenkurven gemeinsam wählen, Extrude 25 mm (Solid=Yes). Die Löcher entstehen automatisch.\n\n**Weg B:**\nPlatte ohne Löcher extrudieren, Lochkurven separat und höher extrudieren, dann Boolean Difference\n\n**Wann welcher Weg:**\n- A, schnellster Weg in einem Schritt\n- B, wenn Löcher später verschoben werden sollen (Ausschneidekörper behalten)\n\n**Falle:**\nDXF-Konturen bestehen oft aus Einzelsegmenten. Erst mit Select offene Kurven suchen, dann Join. Innenkurven dürfen die Außenkurve nicht berühren.\n\n**Prompt-Check:**\n„Join alle Kurven, prüfe auf offene Kurven, Extrude aller Kurven gemeinsam 25 mm als Solid.“",
+      "notiz_en": "**Route A:**\nSelect outer and inner curves together, Extrude 25 mm (Solid=Yes). The holes are created automatically.\n\n**Route B:**\nExtrude the panel without holes, extrude the hole curves separately and taller, then Boolean Difference\n\n**When to use which:**\n- A, fastest route in one step\n- B when holes should be moved later (keep the cutters)\n\n**Trap:**\nDXF outlines often consist of single segments. Use Select to find open curves first, then Join. Inner curves must not touch the outer curve.\n\n**Prompt check:**\n“Join all curves, check for open curves, extrude all curves together 25 mm as solid.”",
+      "merke": "Verschachtelte geschlossene Kurven gemeinsam extrudieren ergibt Volumen mit Löchern, ganz ohne Boolean.",
+      "merke_en": "Extruding nested closed curves together gives a solid with holes, no Boolean needed.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#seealso/sak_extrude.htm?Highlight=extrude",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/booleanunion.htm?Highlight=Boolean",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/selection_commands.htm?Highlight=select",
+        "https://www.designstrategies.org/de1-ubung-2-teil-3-template-und-einsetzen-von-curves-fur-boolean-berechnungen-22min-2026/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Außenkontur und zwei Lochkreise sollen in einem Schritt eine Platte mit Löchern werden. Wie?",
+        "o": [
+          "Alle Kurven gemeinsam wählen, Extrude (Solid=Yes)",
+          "Jede Kurve einzeln extrudieren, dann Join",
+          "Loft zwischen Außenkurve und Lochkreisen",
+          "PlanarSrf aus der Außenkurve, dann OffsetSrf"
+        ],
+        "fe": "An outline and two hole circles should become a panel with holes in one step. How?",
+        "oe": [
+          "Select all curves together, Extrude (Solid=Yes)",
+          "Extrude each curve separately, then Join",
+          "Loft between outline and hole circles",
+          "PlanarSrf from the outline, then OffsetSrf"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-01-2Dto3D-02",
+      "gruppeId": "DE1-RiM-01-2Dto3D",
+      "modus": "text",
+      "name": "Treppe aus der Seitenansicht",
+      "name_en": "Stair from the side view",
+      "vorderseite": "Treppe mit 6 Stufen, 900 mm breit: Wie entsteht sie am schnellsten als ein Solid?",
+      "vorderseite_en": "Stair with 6 steps, 900 mm wide: what is the fastest way to create it as one solid?",
+      "notiz": "**Weg A:**\nIn der Front- oder Seitenansicht das Stufenprofil als geschlossene Polyline zeichnen, Extrude 900 mm (Solid=Yes)\n\n**Weg B:**\nEine Stufe als Box, mit Gumball oder Move kopieren und versetzen, dann Boolean Union\n\n**Wann welcher Weg:**\n- A: ein sauberer Solid, Steigung und Auftritt im Profil exakt steuerbar\n- B: wenn Stufen später einzeln verändert werden sollen\n\n**Falle:**\nProfil in der falschen Ansicht gezeichnet: Extrude läuft dann in die Höhe statt in die Breite. Die Extrusionsrichtung folgt der CPlane-Normalen.\n\n**Prompt-Check:**\n„Zeichne in der Frontansicht das Stufenprofil (6 × 175/280 mm) als geschlossene Polyline und extrudiere 900 mm als Solid.“",
+      "notiz_en": "**Route A:**\nDraw the step profile as a closed polyline in the front or side view, Extrude 900 mm (Solid=Yes)\n\n**Route B:**\nOne step as a box, copy and offset with Gumball or Move, then Boolean Union\n\n**When to use which:**\n- A: one clean solid, rise and tread precisely controlled in the profile\n- B: when steps should be changed individually later\n\n**Trap:**\nProfile drawn in the wrong view: Extrude then goes up instead of across. The extrusion direction follows the CPlane normal.\n\n**Prompt check:**\n“In the front view draw the step profile (6 × 175/280 mm) as a closed polyline and extrude 900 mm as solid.”",
+      "merke": "Das Profil liegt in der Ansicht, in der die Form am meisten Information hat. Extrude macht den Rest.",
+      "merke_en": "The profile lives in the view where the shape carries most information. Extrude does the rest.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#seealso/sak_extrude.htm?Highlight=extrude",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/cplane.htm?Highlight=CPlanes",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/booleanunion.htm?Highlight=Boolean"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "In welcher Ansicht zeichnest du das Profil einer Treppe, die du danach in die Breite extrudierst?",
+        "o": [
+          "In der Front- oder Seitenansicht",
+          "In der Draufsicht (Top)",
+          "In der Perspektive",
+          "Egal, Extrude geht immer in Z"
+        ],
+        "fe": "In which view do you draw the profile of a stair that you then extrude across its width?",
+        "oe": [
+          "In the front or side view",
+          "In the top view",
+          "In the perspective view",
+          "Doesn't matter, Extrude always goes in Z"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-01-2Dto3D-03",
+      "gruppeId": "DE1-RiM-01-2Dto3D",
+      "modus": "text",
+      "name": "Gebogene Wand aus offener Kurve",
+      "name_en": "Curved wall from an open curve",
+      "vorderseite": "Eine offene, geschwungene Kurve soll eine 20 mm dicke gebogene Fotowand werden: Wie?",
+      "vorderseite_en": "An open, curved line should become a 20 mm thick curved photo wall: how?",
+      "notiz": "**Weg A:**\nExtrude der offenen Kurve (ergibt Fläche), dann OffsetSrf 20 mm (Solid=Yes)\n\n**Weg B:**\nOffset der Kurve 10 mm (BothSides=Yes, Cap=Flat), dann Extrude (Solid=Yes)\n\n**Wann welcher Weg:**\n- A, wenn die Fläche zuerst gestaltet wird und erst am Ende Dicke bekommt\n- B, wenn die Dicke von Anfang an feststeht\n\n**Falle:**\nIst der Krümmungsradius kleiner als die Offset-Distanz, entstehen Selbstdurchdringungen.\n\n**Prompt-Check:**\n„Extrude die Kurve 2000 mm als Fläche, dann OffsetSrf 20 mm als Solid.“",
+      "notiz_en": "**Route A:**\nExtrude the open curve (gives a surface), then OffsetSrf 20 mm (Solid=Yes)\n\n**Route B:**\nOffset the curve 10 mm (BothSides=Yes, Cap=Flat), then Extrude (Solid=Yes)\n\n**When to use which:**\n- A when the surface is designed first and gets thickness at the end\n- B when the thickness is fixed from the start\n\n**Trap:**\nIf the curvature radius is smaller than the offset distance, self-intersections occur.\n\n**Prompt check:**\n“Extrude the curve 2000 mm as a surface, then OffsetSrf 20 mm as solid.”",
+      "merke": "Offene Kurve heißt zuerst Fläche. Dicke kommt danach mit OffsetSrf oder vorher mit Offset.",
+      "merke_en": "Open curve means surface first. Thickness comes afterwards with OffsetSrf or beforehand with Offset.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#seealso/sak_extrude.htm?Highlight=extrude",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/offsetsrf.htm?Highlight=Surface%20offset",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/offset.htm?Highlight=offset",
+        "https://www.designstrategies.org/wp-content/uploads/DE1_Rhino_Schatten.jpg"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Eine offene Kurve wurde zur Fläche extrudiert. Wie bekommt sie 20 mm Dicke als Solid?",
+        "o": [
+          "OffsetSrf 20 mm mit Solid=Yes",
+          "Cap auf die Fläche anwenden",
+          "Extrude die Fläche erneut mit Solid=No",
+          "Join die Fläche mit der Kurve"
+        ],
+        "fe": "An open curve was extruded into a surface. How does it get 20 mm thickness as a solid?",
+        "oe": [
+          "OffsetSrf 20 mm with Solid=Yes",
+          "Apply Cap to the surface",
+          "Extrude the surface again with Solid=No",
+          "Join the surface with the curve"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-01-2Dto3D-04",
+      "gruppeId": "DE1-RiM-01-2Dto3D",
+      "modus": "text",
+      "name": "Übergang zwischen Querschnitten",
+      "name_en": "Transition between sections",
+      "vorderseite": "Quadrat unten, Kreis oben in anderer Höhe: Wie entsteht eine fließende Übergangsform (z. B. Hocker)?",
+      "vorderseite_en": "Square at the bottom, circle at the top at another height: how do you create a smooth transition shape (e.g. a stool)?",
+      "notiz": "**Weg A:**\nLoft (Kurven in Reihenfolge von unten nach oben wählen), dann Cap\n\n**Weg B:**\nZwischenquerschnitte mit Scale und Rotate einfügen, dann Loft durch alle Kurven. So steuerst du die Silhouette.\n\n**Wann welcher Weg:**\n- A, wenn nur Anfang und Ende definiert sind\n- B, wenn Taille, Bauch oder Drehung gestaltet werden sollen\n\n**Falle:**\nLaufen die Kurven in unterschiedliche Richtung, verdrillt sich die Form. Mit Dir prüfen und angleichen.\n\n**Horizont:**\nSweep2 (Silhouette über zwei Schienen) und CrvSeam (Nahtpunkt verschieben), siehe Gruppe Horizont.\n\n**Prompt-Check:**\n„Loft vom Quadrat zum Kreis, gleiche Kurvenrichtung, Enden mit Cap schließen.“",
+      "notiz_en": "**Route A:**\nLoft (select curves in order from bottom to top), then Cap\n\n**Route B:**\nAdd intermediate sections with Scale and Rotate, then loft through all curves. This controls the silhouette.\n\n**When to use which:**\n- A when only start and end are defined\n- B when a waist, belly or twist should be designed\n\n**Trap:**\nIf the curves run in different directions, the shape twists. Check and align with Dir.\n\n**Horizon:**\nSweep2 (silhouette via two rails) and CrvSeam (move the seam point), see group Horizon.\n\n**Prompt check:**\n“Loft from the square to the circle, same curve direction, close the ends with Cap.”",
+      "merke": "Loft verbindet Querschnitte. Gleiche Richtung verhindert Verdrillung, Zwischenkurven steuern die Form.",
+      "merke_en": "Loft connects cross-sections. Same direction prevents twisting, intermediate curves control the shape.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/loft.htm?Highlight=Loft",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/dir.htm?Highlight=Dir",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/cap.htm?Highlight=cap",
+        "https://www.designstrategies.org/loft/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Ein Loft zwischen Quadrat und Kreis wirkt verdreht. Was prüfst du zuerst?",
+        "o": [
+          "Die Kurvenrichtung mit Dir",
+          "Ob die Kurven gruppiert sind",
+          "Die Maßeinheit des Dokuments",
+          "Ob Cap schon angewendet wurde"
+        ],
+        "fe": "A loft between a square and a circle looks twisted. What do you check first?",
+        "oe": [
+          "The curve direction with Dir",
+          "Whether the curves are grouped",
+          "The document units",
+          "Whether Cap has already been applied"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-01-2Dto3D-05",
+      "gruppeId": "DE1-RiM-01-2Dto3D",
+      "modus": "text",
+      "name": "Tisch aus der Draufsicht",
+      "name_en": "Table from the top view",
+      "vorderseite": "Draufsicht eines Tisches (Rechteck + 4 Beinkreise): Wie modellierst du ihn mit möglichst wenigen Schritten?",
+      "vorderseite_en": "Top view of a table (rectangle + 4 leg circles): how do you model it in as few steps as possible?",
+      "notiz": "**Weg A:**\nPlatte: Rechteck Extrude (Solid=Yes) und nach oben verschieben. Beine: einen Kreis Extrude (Solid=Yes), dann zweimal Mirror. Alles Group.\n\n**Weg B:**\nAlle vier Beinkreise gemeinsam extrudieren, Platte separat. Schneller, aber die Beine sind nicht mehr symmetrisch gekoppelt.\n\n**Wann welcher Weg:**\n- A, wenn das Design symmetrisch bleiben soll\n- B für schnelle Volumenstudien\n\n**Falle:**\nBeine und Platte überlappen oder berühren sich nur. Für 3D-Druck vereinen (Boolean Union), für Modellbau getrennt lassen.\n\n**Prompt-Check:**\n„Extrude das Rechteck 25 mm als Platte auf 725 mm Höhe, ein Bein als Zylinder, zweimal Mirror, alles gruppieren.“",
+      "notiz_en": "**Route A:**\nTop: Extrude the rectangle (Solid=Yes) and move it up. Legs: Extrude one circle (Solid=Yes), then Mirror twice. Group everything.\n\n**Route B:**\nExtrude all four leg circles together, top separately. Faster, but the legs are no longer symmetrically linked.\n\n**When to use which:**\n- A when the design should stay symmetric\n- B for quick massing studies\n\n**Trap:**\nLegs and top overlap or only touch. Unite them for 3D printing (Boolean Union), keep them separate for model making.\n\n**Prompt check:**\n“Extrude the rectangle 25 mm as the top at 725 mm height, one leg as a cylinder, mirror twice, group everything.”",
+      "merke": "Einmal modellieren, Symmetrie nutzen: Mirror spart Arbeit und hält das Design konsistent.",
+      "merke_en": "Model once, use symmetry: Mirror saves work and keeps the design consistent.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#seealso/sak_extrude.htm?Highlight=extrude",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/mirror.htm?Highlight=mirror",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/group.htm?Highlight=Group",
+        "https://www.rhino3d.education/courses/new-to-rhino3d/lectures/59706166"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Ein Tischbein ist fertig. Wie entstehen die anderen drei am schnellsten und symmetrisch?",
+        "o": [
+          "Zweimal Mirror (an beiden Mittelachsen)",
+          "Dreimal neu zeichnen und extrudieren",
+          "Scale mit Faktor −1",
+          "Loft zwischen den Beinpositionen"
+        ],
+        "fe": "One table leg is finished. How do you get the other three fastest and symmetrically?",
+        "oe": [
+          "Mirror twice (across both centre axes)",
+          "Draw and extrude three more times",
+          "Scale with factor −1",
+          "Loft between the leg positions"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-02-Planar-00",
+      "gruppeId": "DE1-RiM-02-Planar",
+      "modus": "text",
+      "name": "Übersicht: Planar & Subtraktion",
+      "name_en": "Overview: Planar & subtraction",
+      "vorderseite": "Aus Platten wird Form: abziehen, vertiefen, aufräumen.",
+      "vorderseite_en": "Plates become form: subtract, recess, clean up.",
+      "notiz": "**Worum es geht:**\nSubtraktives Arbeiten mit Plattenmaterial: Ausschneiden, Vertiefen, Stecken.\n\n**Befehle:**\nExtrude, Boolean, MergeCoplanarFace, Group\n\n**Bezug:**\nÜbung 2 „Alphabet:Planar“, 6-mm-Materialdimension, Design Strategy Carving",
+      "notiz_en": "**What it is about:**\nSubtractive work with sheet material: cutting out, recessing, slotting.\n\n**Commands:**\nExtrude, Boolean, MergeCoplanarFace, Group\n\n**Context:**\nExercise 2 “Alphabet:Planar”, 6 mm material dimension, design strategy Carving",
+      "merke": "Subtraktion braucht einen Körper und einen Werkzeugkörper, der sauber übersteht.",
+      "merke_en": "Subtraction needs a body and a cutter that clearly overshoots.",
+      "links": [
+        "https://www.designstrategies.org/de1-ubung-2-teil-1-einfuhrung-boolean-subtraktion/",
+        "https://www.designstrategies.org/de1-ubung-2-teil-2-6mm-materialdimension-29min-2026/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00"
+    },
+    {
+      "id": "DE1-RiM-02-Planar-01",
+      "gruppeId": "DE1-RiM-02-Planar",
+      "modus": "text",
+      "name": "Form aus Platte schneiden",
+      "name_en": "Cutting a shape out of a plate",
+      "vorderseite": "Aus einer 6 mm Platte soll eine Buchstabenkontur als Durchbruch ausgeschnitten werden: Wie?",
+      "vorderseite_en": "A letter outline should be cut through a 6 mm plate: how?",
+      "notiz": "**Weg A:**\nBuchstabenkurve Extrude (BothSides=Yes, deutlich mehr als 6 mm, Solid=Yes), dann Boolean Difference: erst Platte, dann Werkzeugkörper\n\n**Weg B:**\nPlattenkontur und Buchstabenkurve gemeinsam extrudieren (verschachtelte Kurven), wenn der Buchstabe ganz innen liegt\n\n**Wann welcher Weg:**\n- A, wenn Platte und Form getrennt entstehen oder die Form mehrfach genutzt wird\n- B, wenn alles noch 2D ist\n\n**Falle:**\nWerkzeugkörper genau 6 mm hoch und bündig: koplanare Flächen, Boolean schlägt fehl oder lässt Hautflächen stehen.\n\n**Prompt-Check:**\n„Extrude die Buchstabenkurve beidseitig 10 mm als Solid und ziehe sie per Boolean Difference von der Platte ab.“",
+      "notiz_en": "**Route A:**\nExtrude the letter curve (BothSides=Yes, clearly more than 6 mm, Solid=Yes), then Boolean Difference: plate first, then cutter\n\n**Route B:**\nExtrude plate outline and letter curve together (nested curves) when the letter lies fully inside\n\n**When to use which:**\n- A when plate and shape are made separately or the shape is reused\n- B when everything is still 2D\n\n**Trap:**\nCutter exactly 6 mm high and flush: coplanar faces, Boolean fails or leaves skin faces behind.\n\n**Prompt check:**\n“Extrude the letter curve 10 mm on both sides as solid and subtract it from the plate with Boolean Difference.”",
+      "merke": "Werkzeugkörper immer überstehen lassen. Bündige Flächen sind die häufigste Boolean-Falle.",
+      "merke_en": "Always let the cutter overshoot. Flush faces are the most common Boolean trap.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#seealso/sak_extrude.htm?Highlight=extrude",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/booleanunion.htm?Highlight=Boolean",
+        "https://www.designstrategies.org/de1-ubung-2-teil-1-einfuhrung-boolean-subtraktion/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Boolean Difference zwischen 6 mm Platte und 6 mm hohem Werkzeugkörper schlägt fehl. Lösung?",
+        "o": [
+          "Werkzeugkörper beidseitig überstehen lassen",
+          "Platte vorher mit Explode zerlegen",
+          "Werkzeugkörper mit Mirror spiegeln",
+          "Beide Objekte gruppieren"
+        ],
+        "fe": "Boolean Difference between a 6 mm plate and a 6 mm high cutter fails. Solution?",
+        "oe": [
+          "Let the cutter overshoot on both sides",
+          "Explode the plate first",
+          "Mirror the cutter",
+          "Group both objects"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-02-Planar-02",
+      "gruppeId": "DE1-RiM-02-Planar",
+      "modus": "text",
+      "name": "Vertiefung 3 mm in 6 mm Platte",
+      "name_en": "3 mm recess in a 6 mm plate",
+      "vorderseite": "Eine Form soll 3 mm tief in eine 6 mm Platte eingelassen werden (Intarsie): Wie?",
+      "vorderseite_en": "A shape should be recessed 3 mm deep into a 6 mm plate (inlay): how?",
+      "notiz": "**Weg A:**\nKurve auf die Plattenoberseite legen, Extrude 3 mm nach unten und einige mm nach oben überstehend (Solid=Yes), dann Boolean Difference\n\n**Weg B:**\nPlatte aus zwei 3 mm Schichten aufbauen: obere Schicht mit Durchbruch (Boolean), untere geschlossen\n\n**Wann welcher Weg:**\n- A für Fräsen oder Gravur: ein Bauteil mit Tasche\n- B für den Laser: zwei Schnittteile statt Tiefengravur, im Modellbau oft präziser\n\n**Falle:**\nWerkzeugkörper endet genau auf der Oberseite: koplanare Fläche. Nach oben überstehen lassen, nur die Tiefe zählt.\n\n**Prompt-Check:**\n„Extrude die Kurve von der Oberseite 3 mm nach unten und 5 mm nach oben als Solid, Boolean Difference mit der Platte.“",
+      "notiz_en": "**Route A:**\nPlace the curve on the top face, Extrude 3 mm down and a few mm up overshooting (Solid=Yes), then Boolean Difference\n\n**Route B:**\nBuild the plate from two 3 mm layers: top layer with cut-through (Boolean), bottom layer closed\n\n**When to use which:**\n- A for milling or engraving: one part with a pocket\n- B for laser cutting: two cut parts instead of depth engraving, often more precise in model making\n\n**Trap:**\nCutter ends exactly at the top face: coplanar face. Let it overshoot upwards, only the depth matters.\n\n**Prompt check:**\n“Extrude the curve from the top face 3 mm down and 5 mm up as solid, Boolean Difference with the plate.”",
+      "merke": "Tiefe entsteht unten, Überstand oben. Fertigung entscheidet, ob Tasche oder Schichtaufbau.",
+      "merke_en": "Depth happens below, overshoot above. Fabrication decides between pocket and layering.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#seealso/sak_extrude.htm?Highlight=extrude",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/booleanunion.htm?Highlight=Boolean",
+        "https://www.designstrategies.org/de1-ubung-2-teil-3-anwendung-neues-template-biber-und-erstellung-von-3mm-6mm-intarsien-20min/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Für den Laser soll eine 3 mm Vertiefung in 6 mm Material entstehen. Welcher Aufbau ist meist präziser?",
+        "o": [
+          "Zwei 3 mm Schichten, obere mit Durchbruch",
+          "Eine 6 mm Platte mit Tiefengravur",
+          "Eine 3 mm Platte, doppelt so groß skaliert",
+          "Vertiefung mit OffsetSrf nach innen"
+        ],
+        "fe": "For the laser, a 3 mm recess in 6 mm material is needed. Which build-up is usually more precise?",
+        "oe": [
+          "Two 3 mm layers, the top one with a cut-through",
+          "One 6 mm plate with depth engraving",
+          "One 3 mm plate scaled up twice",
+          "Recess with OffsetSrf inwards"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-02-Planar-03",
+      "gruppeId": "DE1-RiM-02-Planar",
+      "modus": "text",
+      "name": "Viele Ausschnitte auf einmal",
+      "name_en": "Many cut-outs at once",
+      "vorderseite": "Zwölf Löcher sollen aus einer Platte entfernt werden, die Positionen können sich noch ändern: Wie?",
+      "vorderseite_en": "Twelve holes should be removed from a plate, positions may still change: how?",
+      "notiz": "**Weg A:**\nAlle Werkzeugkörper gruppieren, Boolean Difference mit DeleteInput=No: Platte wählen, dann alle Werkzeugkörper auf einmal\n\n**Weg B:**\nWerkzeugkörper zuerst per Boolean Union vereinen, dann eine einzige Difference\n\n**Wann welcher Weg:**\n- A, wenn Varianten geprüft werden: Werkzeuge bleiben erhalten und verschiebbar\n- B, wenn sich Werkzeugkörper überlappen\n\n**Falle:**\nMit DeleteInput=Yes sind die Werkzeugkörper weg. Jede Positionsänderung heißt dann neu zeichnen.\n\n**Prompt-Check:**\n„Boolean Difference: Platte minus alle Zylinder der Gruppe Löcher, Eingabeobjekte behalten.“",
+      "notiz_en": "**Route A:**\nGroup all cutters, Boolean Difference with DeleteInput=No: select the plate, then all cutters at once\n\n**Route B:**\nUnite the cutters with Boolean Union first, then a single Difference\n\n**When to use which:**\n- A when testing variants: cutters remain and can be moved\n- B when cutters overlap each other\n\n**Trap:**\nWith DeleteInput=Yes the cutters are gone. Every position change then means redrawing.\n\n**Prompt check:**\n“Boolean Difference: plate minus all cylinders of group holes, keep input objects.”",
+      "merke": "Werkzeuge behalten heißt Entwurf offen halten: DeleteInput=No plus Group.",
+      "merke_en": "Keeping the cutters keeps the design open: DeleteInput=No plus Group.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/booleanunion.htm?Highlight=Boolean",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/group.htm?Highlight=Group",
+        "https://www.designstrategies.org/de1-ubung-2-teil-3-template-und-einsetzen-von-curves-fur-boolean-berechnungen-22min-2026/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Du willst nach einer Boolean Difference die Lochpositionen noch variieren. Welche Einstellung hilft?",
+        "o": [
+          "DeleteInput=No, Werkzeugkörper bleiben erhalten",
+          "Solid=No beim Extrudieren der Löcher",
+          "Werkzeugkörper vorher mit Explode zerlegen",
+          "Platte vorher mit Lock sperren"
+        ],
+        "fe": "After a Boolean Difference you still want to vary the hole positions. Which setting helps?",
+        "oe": [
+          "DeleteInput=No, cutters are kept",
+          "Solid=No when extruding the holes",
+          "Explode the cutters first",
+          "Lock the plate first"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-02-Planar-04",
+      "gruppeId": "DE1-RiM-02-Planar",
+      "modus": "text",
+      "name": "Aufräumen nach Boolean",
+      "name_en": "Cleaning up after Boolean",
+      "vorderseite": "Nach mehreren Booleans zeigt eine ebene Plattenseite viele Teilflächen und Kanten: Was tust du?",
+      "vorderseite_en": "After several Booleans a flat plate face shows many sub-faces and edges: what do you do?",
+      "notiz": "**Weg A:**\nMergeCoplanarFace auf den Körper: ebene Nachbarflächen werden zu einer Fläche\n\n**Weg B:**\nVorbeugen: Werkzeugkörper erst vereinen (Boolean Union), dann eine Difference statt vieler\n\n**Wann welcher Weg:**\n- A nachträglich, jederzeit\n- B schon beim Modellieren, weniger Fehlerquellen\n\n**Falle:**\nDie Teilkanten sehen harmlos aus, erzeugen aber in Make2D, Biber-Abwicklung und Rendering zusätzliche Linien.\n\n**Prompt-Check:**\n„MergeCoplanarFace auf die Platte, danach prüfen, ob alle ebenen Seiten aus je einer Fläche bestehen.“",
+      "notiz_en": "**Route A:**\nMergeCoplanarFace on the body: flat neighbouring faces merge into one face\n\n**Route B:**\nPrevent it: unite cutters first (Boolean Union), then one Difference instead of many\n\n**When to use which:**\n- A afterwards, any time\n- B already while modelling, fewer sources of error\n\n**Trap:**\nThe split edges look harmless but create extra lines in Make2D, Biber unrolling and rendering.\n\n**Prompt check:**\n“MergeCoplanarFace on the plate, then check that every flat side consists of one face.”",
+      "merke": "Saubere Topologie spart später Arbeit: koplanare Teilflächen zusammenführen.",
+      "merke_en": "Clean topology saves work later: merge coplanar sub-faces.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/mergecoplanarface.htm?Highlight=Merge%20coplanar%20faces",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/booleanunion.htm?Highlight=Boolean",
+        "https://www.designstrategies.org/de-de1-ubung-2-teil-4-abwicklung-in-biber-und-export-als-svg/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Warum lohnt sich MergeCoplanarFace vor dem Export für Laser oder Abwicklung?",
+        "o": [
+          "Überflüssige Kanten würden als zusätzliche Linien erscheinen",
+          "Der Körper wird dadurch erst geschlossen",
+          "Die Datei wird in Millimeter umgerechnet",
+          "Die Flächennormalen werden umgedreht"
+        ],
+        "fe": "Why is MergeCoplanarFace worthwhile before exporting for laser cutting or unrolling?",
+        "oe": [
+          "Redundant edges would appear as extra lines",
+          "It is what makes the body closed",
+          "The file gets converted to millimetres",
+          "The surface normals get flipped"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-02-Planar-05",
+      "gruppeId": "DE1-RiM-02-Planar",
+      "modus": "text",
+      "name": "Steckverbindung für 6 mm Platten",
+      "name_en": "Slot joint for 6 mm plates",
+      "vorderseite": "Zwei 6 mm Platten sollen sich rechtwinklig kreuzen und ineinander stecken: Wie entstehen die Schlitze?",
+      "vorderseite_en": "Two 6 mm plates should cross at right angles and slot into each other: how are the slots made?",
+      "notiz": "**Weg A:**\nSchlitzkörper je bis zur halben Plattenhöhe als Box, Breite 6 mm plus Toleranz; an Platte 1 von oben, an Platte 2 von unten per Boolean Difference abziehen\n\n**Weg B:**\nVerbindungen im Biber-Template erzeugen lassen (Übung 2)\n\n**Wann welcher Weg:**\n- A, um das Prinzip zu verstehen und Einzelfälle zu lösen\n- B für viele Verbindungen und echte Fertigung\n\n**Falle:**\nSchlitz exakt 6 mm: Material und Laserschnitt weichen ab, die Teile klemmen oder wackeln. Toleranz am Material testen.\n\n**Prompt-Check:**\n„Schneide in beide Platten an der Kreuzung einen Schlitz in Materialstärke plus Toleranz bis zur halben Höhe, gegenläufig.“",
+      "notiz_en": "**Route A:**\nSlot bodies as boxes up to half the plate height each, width 6 mm plus tolerance; subtract from plate 1 from the top and plate 2 from the bottom with Boolean Difference\n\n**Route B:**\nLet the Biber template generate the joints (exercise 2)\n\n**When to use which:**\n- A to understand the principle and solve single cases\n- B for many joints and real fabrication\n\n**Trap:**\nSlot exactly 6 mm: material and laser kerf vary, parts jam or wobble. Test the tolerance on the material.\n\n**Prompt check:**\n“Cut a slot of material thickness plus tolerance up to half the height into both plates at the crossing, in opposite directions.”",
+      "merke": "Schlitzbreite = Materialstärke + Toleranz, Tiefe = halbe Höhe, gegenläufig.",
+      "merke_en": "Slot width = material thickness + tolerance, depth = half height, opposite directions.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/booleanunion.htm?Highlight=Boolean",
+        "https://www.designstrategies.org/de1-ubung-2-teil-2-6mm-materialdimension-29min-2026/",
+        "https://www.designstrategies.org/de1-ubung-2-teil-3-template-und-einsetzen-von-curves-fur-boolean-berechnungen-22min-2026/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Zwei gleich hohe Platten sollen sich kreuzen. Wie tief und von wo werden die Schlitze geschnitten?",
+        "o": [
+          "Halbe Höhe, bei einer von oben, bei der anderen von unten",
+          "Volle Höhe bei beiden Platten",
+          "Halbe Höhe, bei beiden von oben",
+          "Ein Viertel der Höhe, beidseitig"
+        ],
+        "fe": "Two plates of equal height should cross. How deep and from where are the slots cut?",
+        "oe": [
+          "Half height, one from the top, the other from the bottom",
+          "Full height in both plates",
+          "Half height, both from the top",
+          "A quarter of the height, on both sides"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-03-Freiform-00",
+      "gruppeId": "DE1-RiM-03-Freiform",
+      "modus": "text",
+      "name": "Übersicht: Freiform",
+      "name_en": "Overview: Freeform",
+      "vorderseite": "Vom Querschnitt zur weichen Form: Loft, SubD, Kontrollpunkte.",
+      "vorderseite_en": "From section to soft form: Loft, SubD, control points.",
+      "notiz": "**Worum es geht:**\nFreie, weiche Formen modellieren und kontrolliert verändern.\n\n**Befehle:**\nLoft, ToSubD, ToNURBS, Gumball, PointsOn, Mirror, OffsetSrf\n\n**Bezug:**\nÜbung 1 „Alphabet:Freeform“, Design Strategies Lofting und Forming",
+      "notiz_en": "**What it is about:**\nModelling free, soft forms and changing them in a controlled way.\n\n**Commands:**\nLoft, ToSubD, ToNURBS, Gumball, PointsOn, Mirror, OffsetSrf\n\n**Context:**\nExercise 1 “Alphabet:Freeform”, design strategies Lofting and Forming",
+      "merke": "Erst Grundform grob und einfach, dann verfeinern. Wenige Kontrollpunkte ergeben ruhige Flächen.",
+      "merke_en": "Rough, simple base form first, then refine. Few control points give calm surfaces.",
+      "links": [
+        "https://www.designstrategies.org/de1-uebung1_freeform_deutsch/",
+        "https://www.designstrategies.org/de1-update-ubung-1-subdivision/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00"
+    },
+    {
+      "id": "DE1-RiM-03-Freiform-01",
+      "gruppeId": "DE1-RiM-03-Freiform",
+      "modus": "text",
+      "name": "Kantig zu weich",
+      "name_en": "Hard-edged to soft",
+      "vorderseite": "Ein kantiger Buchstabenkörper soll eine weiche, organische Form bekommen: Wie?",
+      "vorderseite_en": "A hard-edged letter body should get a soft, organic form: how?",
+      "notiz": "**Weg A:**\nToSubD auf den einfachen Körper, dann Flächen, Kanten oder Punkte mit Gumball ziehen, drehen, skalieren\n\n**Weg B:**\nNeu aufbauen über Loft durch mehrere Querschnitte\n\n**Wann welcher Weg:**\n- A für freie, skulpturale Formen und schnelle Varianten\n- B, wenn Querschnitte maßlich vorgegeben sind\n\n**Falle:**\nToSubD auf einen Körper mit vielen kleinen Flächen ergibt eine unruhige SubD. Vorher Grundform vereinfachen.\n\n**Prompt-Check:**\n„ToSubD auf den Buchstaben, dann die obere Fläche mit Gumball 30 mm anheben und um 15° drehen.“",
+      "notiz_en": "**Route A:**\nToSubD on the simple body, then pull, rotate and scale faces, edges or points with Gumball\n\n**Route B:**\nRebuild via Loft through several sections\n\n**When to use which:**\n- A for free, sculptural forms and quick variants\n- B when sections are dimensionally defined\n\n**Trap:**\nToSubD on a body with many small faces gives a busy SubD. Simplify the base form first.\n\n**Prompt check:**\n“ToSubD on the letter, then raise the top face 30 mm with Gumball and rotate it 15°.”",
+      "merke": "SubD lebt von wenigen Flächen. Einfache Grundform rein, weiche Form raus.",
+      "merke_en": "SubD thrives on few faces. Simple base form in, soft form out.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/tosubd.htm?Highlight=subd",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/gumball.htm?Highlight=snappy%20dragging",
+        "https://www.designstrategies.org/de1-update-ubung-1-subdivision/",
+        "https://www.designstrategies.org/design-practise-introduction-to-subdivision-in-rhino-3d/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Warum vereinfachst du einen Körper, bevor du ToSubD anwendest?",
+        "o": [
+          "Viele kleine Flächen ergeben eine unruhige SubD",
+          "ToSubD funktioniert nur mit Boxen",
+          "ToSubD löscht alle Löcher",
+          "Vereinfachen ändert die Maßeinheit"
+        ],
+        "fe": "Why do you simplify a body before applying ToSubD?",
+        "oe": [
+          "Many small faces give a busy SubD",
+          "ToSubD only works on boxes",
+          "ToSubD deletes all holes",
+          "Simplifying changes the units"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-03-Freiform-02",
+      "gruppeId": "DE1-RiM-03-Freiform",
+      "modus": "text",
+      "name": "Becher mit Henkel",
+      "name_en": "Mug with handle",
+      "vorderseite": "Ein Becher mit Henkel soll als weiche, durchgehende Form entstehen: Welche Logik?",
+      "vorderseite_en": "A mug with handle should be one soft, continuous form: which logic?",
+      "notiz": "**Weg A:**\nZylinder als einfache Grundform, ToSubD, Deckfläche entfernen, Henkel per Gumball aus Seitenflächen herausziehen und formen\n\n**Weg B:**\nBecherkörper per Loft, Henkel als eigener Körper, dann Boolean Union\n\n**Wann welcher Weg:**\n- A: eine fließende Form ohne Naht zwischen Körper und Henkel\n- B: wenn Maße und Querschnitte präzise sein müssen\n\n**Falle:**\nZu viele Unterteilungen vor dem Formen: Jede Bewegung wird mühsam. Mit wenigen Flächen anfangen, erst am Ende verfeinern.\n\n**Prompt-Check:**\n„Zylinder als SubD mit 8 Segmenten, Deckfläche löschen, zwei übereinanderliegende Seitenflächen als Henkel herausziehen.“",
+      "notiz_en": "**Route A:**\nCylinder as simple base form, ToSubD, remove the top face, pull and shape the handle from side faces with Gumball\n\n**Route B:**\nMug body via Loft, handle as separate body, then Boolean Union\n\n**When to use which:**\n- A: one flowing form without a seam between body and handle\n- B when dimensions and sections must be precise\n\n**Trap:**\nToo many subdivisions before shaping: every move becomes tedious. Start with few faces, refine at the end.\n\n**Prompt check:**\n“Cylinder as SubD with 8 segments, delete the top face, pull out two stacked side faces as the handle.”",
+      "merke": "Form entsteht durch Ziehen an wenigen Flächen, nicht durch viele Einzelteile.",
+      "merke_en": "Form emerges by pulling few faces, not by many separate parts.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/tosubd.htm?Highlight=subd",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/gumball.htm?Highlight=snappy%20dragging",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/booleanunion.htm?Highlight=Boolean",
+        "https://www.designstrategies.org/how-to-model-a-coffee-mug-in-rhino/",
+        "https://www.designstrategies.org/how-to-model-a-coffee-mug-with-open-sub-division-by-brian-james/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Was ist der Hauptvorteil, einen Becher mit Henkel als eine SubD-Form zu modellieren?",
+        "o": [
+          "Durchgehende Form ohne Naht zwischen Körper und Henkel",
+          "Exakte Maße ohne Nacharbeit",
+          "Direkt laserbare 2D-Teile",
+          "Kleinere Dateigröße als jede andere Methode"
+        ],
+        "fe": "What is the main advantage of modelling a mug with handle as one SubD form?",
+        "oe": [
+          "Continuous form without a seam between body and handle",
+          "Exact dimensions without rework",
+          "Directly laser-cuttable 2D parts",
+          "Smaller file size than any other method"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-03-Freiform-03",
+      "gruppeId": "DE1-RiM-03-Freiform",
+      "modus": "text",
+      "name": "Sitzbank aus Profilkurven",
+      "name_en": "Bench from profile curves",
+      "vorderseite": "Mehrere offene Profilkurven hintereinander sollen eine 15 mm starke geschwungene Sitzbank werden: Wie?",
+      "vorderseite_en": "Several open profile curves in a row should become a 15 mm thick curved bench: how?",
+      "notiz": "**Weg A:**\nLoft durch die Profilkurven (ergibt Fläche), dann OffsetSrf 15 mm (Solid=Yes)\n\n**Weg B:**\nGeschlossene Profile mit Materialstärke zeichnen, Loft, dann Cap\n\n**Wann welcher Weg:**\n- A: Form zuerst, Dicke am Ende, schnell variierbar\n- B: wenn die Dicke entlang der Bank variieren soll\n\n**Falle:**\nProfile mit unterschiedlicher Laufrichtung: die Fläche verdrillt sich. Vorher mit Dir angleichen.\n\n**Prompt-Check:**\n„Loft durch die fünf Profilkurven in Reihenfolge, gleiche Kurvenrichtung, dann OffsetSrf 15 mm als Solid.“",
+      "notiz_en": "**Route A:**\nLoft through the profile curves (gives a surface), then OffsetSrf 15 mm (Solid=Yes)\n\n**Route B:**\nDraw closed profiles including thickness, Loft, then Cap\n\n**When to use which:**\n- A: form first, thickness at the end, quick to vary\n- B when the thickness should vary along the bench\n\n**Trap:**\nProfiles running in different directions: the surface twists. Align with Dir first.\n\n**Prompt check:**\n“Loft through the five profile curves in order, same curve direction, then OffsetSrf 15 mm as solid.”",
+      "merke": "Offene Profile ergeben eine Fläche. Dicke kommt mit OffsetSrf.",
+      "merke_en": "Open profiles give a surface. Thickness comes with OffsetSrf.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/loft.htm?Highlight=Loft",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/offsetsrf.htm?Highlight=Surface%20offset",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/dir.htm?Highlight=Dir",
+        "https://www.designstrategies.org/rhino-bench-for-beginners/",
+        "https://www.designstrategies.org/loft/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Ein Loft durch offene Profilkurven ergibt eine Fläche. Wie wird daraus eine 15 mm starke Bank?",
+        "o": [
+          "OffsetSrf 15 mm mit Solid=Yes",
+          "Cap auf die Fläche",
+          "Loft erneut mit Solid=Yes",
+          "Join mit den Profilkurven"
+        ],
+        "fe": "A loft through open profile curves gives a surface. How does it become a 15 mm thick bench?",
+        "oe": [
+          "OffsetSrf 15 mm with Solid=Yes",
+          "Cap on the surface",
+          "Loft again with Solid=Yes",
+          "Join with the profile curves"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-03-Freiform-04",
+      "gruppeId": "DE1-RiM-03-Freiform",
+      "modus": "text",
+      "name": "Fläche lokal ausbeulen",
+      "name_en": "Bulging a surface locally",
+      "vorderseite": "Eine Loft-Fläche soll an einer Stelle sanft ausgebeult werden, der Rest bleibt: Wie?",
+      "vorderseite_en": "A loft surface should bulge gently in one spot while the rest stays: how?",
+      "notiz": "**Weg A:**\nPointsOn (F10), einige Kontrollpunkte wählen, mit Gumball verschieben, PointsOff (F11)\n\n**Weg B:**\nDie betroffene Querschnittkurve ändern und den Loft neu erzeugen\n\n**Wann welcher Weg:**\n- A für schnelle, freie Korrekturen am Ergebnis\n- B, wenn die Form aus definierten Querschnitten nachvollziehbar bleiben soll\n\n**Falle:**\nEinzelne Punkte stark ziehen ergibt Dellen und Wellen. Benachbarte Punkte gemeinsam und in kleinen Schritten bewegen.\n\n**Prompt-Check:**\n„Kontrollpunkte der Fläche einschalten, die mittleren drei Punkte der zweiten Reihe 20 mm in Normalenrichtung verschieben.“",
+      "notiz_en": "**Route A:**\nPointsOn (F10), select a few control points, move with Gumball, PointsOff (F11)\n\n**Route B:**\nChange the affected section curve and regenerate the loft\n\n**When to use which:**\n- A for quick, free corrections on the result\n- B when the form should remain traceable from defined sections\n\n**Trap:**\nPulling single points hard creates dents and waves. Move neighbouring points together and in small steps.\n\n**Prompt check:**\n“Turn on the surface control points, move the middle three points of the second row 20 mm in normal direction.”",
+      "merke": "Kontrollpunkte steuern Flächen lokal. Gruppen von Punkten bewegen, nie einzelne Ausreißer.",
+      "merke_en": "Control points shape surfaces locally. Move groups of points, never single outliers.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/pointson.htm?Highlight=Points%20on",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/gumball.htm?Highlight=snappy%20dragging",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/loft.htm?Highlight=Loft"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Du ziehst einen einzelnen Kontrollpunkt weit heraus. Was ist die typische Folge?",
+        "o": [
+          "Eine Delle oder Welle statt einer sanften Beule",
+          "Die Fläche wird automatisch zum Solid",
+          "Alle Kontrollpunkte bewegen sich gleich mit",
+          "Die Fläche wird planar"
+        ],
+        "fe": "You pull a single control point far out. What is the typical result?",
+        "oe": [
+          "A dent or wave instead of a gentle bulge",
+          "The surface automatically becomes a solid",
+          "All control points move along equally",
+          "The surface becomes planar"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-03-Freiform-05",
+      "gruppeId": "DE1-RiM-03-Freiform",
+      "modus": "text",
+      "name": "Symmetrische Freiform",
+      "name_en": "Symmetric freeform",
+      "vorderseite": "Eine symmetrische Freiform (z. B. Sesselschale) soll entstehen: Wie sparst du die halbe Arbeit?",
+      "vorderseite_en": "A symmetric freeform (e.g. an armchair shell) should be created: how do you save half the work?",
+      "notiz": "**Weg A:**\nNur eine Hälfte modellieren, an der Mittelebene Mirror, dann Join\n\n**Weg B:**\nGanze Form als SubD aufbauen und Punkte paarweise symmetrisch mit Gumball bewegen\n\n**Wann welcher Weg:**\n- A für NURBS-Flächen und exakte Symmetrie\n- B für schnelle SubD-Skizzen\n\n**Falle:**\nLäuft die Fläche an der Mittelebene nicht senkrecht auf die Spiegelachse zu, entsteht nach Mirror ein sichtbarer Knick. Mit Analyze (Zebra) prüfen.\n\n**Prompt-Check:**\n„Modelliere die linke Hälfte, spiegle sie an der YZ-Ebene durch den Ursprung und verbinde beide mit Join.“",
+      "notiz_en": "**Route A:**\nModel only one half, Mirror across the centre plane, then Join\n\n**Route B:**\nBuild the whole form as SubD and move points symmetrically in pairs with Gumball\n\n**When to use which:**\n- A for NURBS surfaces and exact symmetry\n- B for quick SubD sketches\n\n**Trap:**\nIf the surface does not meet the mirror plane perpendicularly, a visible crease appears after Mirror. Check with Analyze (Zebra).\n\n**Prompt check:**\n“Model the left half, mirror it across the YZ plane through the origin and join both.”",
+      "merke": "Halb modellieren, spiegeln, prüfen: Die Naht an der Mittelebene entscheidet über die Qualität.",
+      "merke_en": "Model half, mirror, check: the seam at the centre plane decides the quality.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/mirror.htm?Highlight=mirror",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/join.htm?Highlight=Join",
+        "https://docs.mcneel.com/rhino/8/help/en-us/toolbarmap/analyze_toolbar.htm"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Nach Mirror zeigt die Freiform an der Mittelachse einen Knick. Wie machst du ihn sichtbar und prüfbar?",
+        "o": [
+          "Analyze, Zebra-Darstellung",
+          "Distance zwischen beiden Hälften",
+          "PointsOff (F11)",
+          "Snapshots speichern"
+        ],
+        "fe": "After Mirror the freeform shows a crease at the centre axis. How do you make it visible and checkable?",
+        "oe": [
+          "Analyze, Zebra display",
+          "Distance between both halves",
+          "PointsOff (F11)",
+          "Save Snapshots"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-04-Transform-00",
+      "gruppeId": "DE1-RiM-04-Transform",
+      "modus": "text",
+      "name": "Übersicht: Ausrichten & Transformieren",
+      "name_en": "Overview: Orient & transform",
+      "vorderseite": "Das Richtige am richtigen Ort in der richtigen Größe.",
+      "vorderseite_en": "The right thing in the right place at the right size.",
+      "notiz": "**Worum es geht:**\nObjekte präzise platzieren, ausrichten, verteilen und verwalten.\n\n**Befehle:**\nCPlane, Gumball, BoxEdit, Move, Rotate, Scale, Mirror, Group, Lock, Snapshots\n\n**Bezug:**\nRhino-Einführung (Gumball, Snap, CPlane), Fangfunktionen, Update Autoplane",
+      "notiz_en": "**What it is about:**\nPlacing, orienting, distributing and managing objects precisely.\n\n**Commands:**\nCPlane, Gumball, BoxEdit, Move, Rotate, Scale, Mirror, Group, Lock, Snapshots\n\n**Context:**\nRhino introduction (Gumball, snap, CPlane), snapping basics, Autoplane update",
+      "merke": "Erst die Arbeitsebene, dann das Objekt: Wer die CPlane beherrscht, zeichnet überall präzise.",
+      "merke_en": "Working plane first, then the object: master the CPlane and you draw precisely anywhere.",
+      "links": [
+        "https://www.designstrategies.org/de1-grundlagen-der-fangfunktionen-snap-planar-cplane/",
+        "https://www.designstrategies.org/rhino-6-how-to-use-the-gumball/",
+        "https://www.rhino3d.education/courses/new-to-rhino3d/lectures/59680456"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00"
+    },
+    {
+      "id": "DE1-RiM-04-Transform-01",
+      "gruppeId": "DE1-RiM-04-Transform",
+      "modus": "text",
+      "name": "Zeichnen auf schräger Fläche",
+      "name_en": "Drawing on a sloped face",
+      "vorderseite": "Auf eine geneigte Fläche eines Körpers soll eine Kontur gezeichnet und eingeschnitten werden: Wie?",
+      "vorderseite_en": "A contour should be drawn on a sloped face of a body and cut in: how?",
+      "notiz": "**Weg A:**\nCPlane auf die Fläche legen (CPlane, Option Object), dort zeichnen, Extrude, Boolean Difference\n\n**Weg B:**\nAuf der Welt-CPlane zeichnen, dann mit Gumball oder Rotate in die Neigung drehen und verschieben\n\n**Wann welcher Weg:**\n- A: exakt, die Kurve liegt sicher in der Fläche\n- B: nur bei einfachen Winkeln, fehleranfällig\n\n**Falle:**\nDanach die CPlane nicht zurückgesetzt: Alle folgenden Objekte entstehen schräg.\n\n**Prompt-Check:**\n„Setze die CPlane auf die geneigte Fläche, zeichne dort den Kreis, extrudiere 10 mm in die Fläche und ziehe ab.“",
+      "notiz_en": "**Route A:**\nSet the CPlane to the face (CPlane, option Object), draw there, Extrude, Boolean Difference\n\n**Route B:**\nDraw on the world CPlane, then rotate and move into the slope with Gumball or Rotate\n\n**When to use which:**\n- A: exact, the curve definitely lies in the face\n- B: only for simple angles, error-prone\n\n**Trap:**\nNot resetting the CPlane afterwards: all following objects are created at an angle.\n\n**Prompt check:**\n“Set the CPlane to the sloped face, draw the circle there, extrude 10 mm into the face and subtract.”",
+      "merke": "Arbeitsebene an die Fläche legen, nicht das Objekt an die Welt anpassen.",
+      "merke_en": "Bring the working plane to the face, don't fit the object to the world.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/cplane.htm?Highlight=CPlanes",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#seealso/sak_extrude.htm?Highlight=extrude",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/booleanunion.htm?Highlight=Boolean",
+        "https://www.designstrategies.org/de1-ubung-2-update-autoplane-curves/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Du willst direkt auf einer geneigten Fläche zeichnen. Was richtest du zuerst ein?",
+        "o": [
+          "Die CPlane auf die Fläche",
+          "Den Gumball auf Welt-Ausrichtung",
+          "Die Ansicht auf Perspektive",
+          "Die Ebenen mit Lock"
+        ],
+        "fe": "You want to draw directly on a sloped face. What do you set up first?",
+        "oe": [
+          "The CPlane on the face",
+          "The Gumball to world alignment",
+          "The view to perspective",
+          "The layers with Lock"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-04-Transform-02",
+      "gruppeId": "DE1-RiM-04-Transform",
+      "modus": "text",
+      "name": "Exakte Höhe, Breite bleibt",
+      "name_en": "Exact height, width unchanged",
+      "vorderseite": "Ein Hocker soll exakt auf 450 mm Höhe gebracht werden, Breite und Tiefe bleiben: Wie?",
+      "vorderseite_en": "A stool should be brought to exactly 450 mm height, width and depth stay: how?",
+      "notiz": "**Weg A:**\nBoxEdit: Größe Z auf 450 setzen, Uniform aus\n\n**Weg B:**\nGumball: auf den Z-Skalierungsgriff klicken, Wert eingeben\n\n**Wann welcher Weg:**\n- A: absolute Zielmaße eintippen, mehrere Achsen auf einmal\n- B: schnell im Viewport, Eingabe als Faktor\n\n**Falle:**\nScale skaliert gleichmäßig in alle Richtungen: Der Hocker wird höher und gleichzeitig breiter.\n\n**Prompt-Check:**\n„Skaliere den Hocker nur in Z auf eine Gesamthöhe von 450 mm, Basis bleibt auf z=0.“",
+      "notiz_en": "**Route A:**\nBoxEdit: set size Z to 450, uniform off\n\n**Route B:**\nGumball: click the Z scale handle and type a value\n\n**When to use which:**\n- A: type absolute target dimensions, several axes at once\n- B: quick in the viewport, input as a factor\n\n**Trap:**\nScale scales uniformly in all directions: the stool gets taller and wider at the same time.\n\n**Prompt check:**\n“Scale the stool only in Z to an overall height of 450 mm, base stays at z=0.”",
+      "merke": "Gleichmäßig heißt Scale, gezielt pro Achse heißt BoxEdit oder Gumball.",
+      "merke_en": "Uniform means Scale, per axis means BoxEdit or Gumball.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/boxedit.htm?Highlight=box%20edit",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/gumball.htm?Highlight=snappy%20dragging",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/scale.htm?Highlight=scale",
+        "https://www.rhino3d.education/courses/new-to-rhino3d/lectures/59739943"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Warum ist Scale ungeeignet, um nur die Höhe eines Hockers zu ändern?",
+        "o": [
+          "Scale verändert alle Achsen gleichmäßig",
+          "Scale funktioniert nur mit Kurven",
+          "Scale löscht das Original",
+          "Scale braucht eine geneigte CPlane"
+        ],
+        "fe": "Why is Scale unsuitable for changing only the height of a stool?",
+        "oe": [
+          "Scale changes all axes uniformly",
+          "Scale only works on curves",
+          "Scale deletes the original",
+          "Scale needs a sloped CPlane"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-04-Transform-03",
+      "gruppeId": "DE1-RiM-04-Transform",
+      "modus": "text",
+      "name": "Elemente ringsum verteilen",
+      "name_en": "Distributing elements around a centre",
+      "vorderseite": "Acht gleiche Lamellen sollen gleichmäßig rund um eine runde Leuchte verteilt werden: Wie?",
+      "vorderseite_en": "Eight identical slats should be distributed evenly around a round lamp: how?",
+      "notiz": "**Weg A:**\nEine Lamelle modellieren, Rotate mit Copy=Yes um die Mittelachse, 45° pro Schritt\n\n**Weg B:**\nMit Mirror zweimal vervielfältigen (ergibt vier), dann um 45° gedreht kopieren\n\n**Wann welcher Weg:**\n- A: funktioniert für jede Anzahl\n- B: nur bei Vielfachen von vier, aber symmetrisch gekoppelt\n\n**Falle:**\nDrehzentrum nicht exakt im Mittelpunkt gefangen: die Lamellen stehen unregelmäßig. Osnap Center oder Ursprung nutzen.\n\n**Horizont:**\nArrayPolar erledigt das in einem Schritt.\n\n**Prompt-Check:**\n„Kopiere die Lamelle siebenmal um 45° um die Z-Achse durch den Mittelpunkt der Leuchte.“",
+      "notiz_en": "**Route A:**\nModel one slat, Rotate with Copy=Yes around the centre axis, 45° per step\n\n**Route B:**\nMultiply with Mirror twice (gives four), then copy rotated by 45°\n\n**When to use which:**\n- A works for any count\n- B only for multiples of four, but symmetrically linked\n\n**Trap:**\nRotation centre not snapped exactly to the centre: the slats sit irregularly. Use osnap Center or the origin.\n\n**Horizon:**\nArrayPolar does it in one step.\n\n**Prompt check:**\n“Copy the slat seven times by 45° around the Z axis through the lamp centre.”",
+      "merke": "360° geteilt durch Anzahl ergibt den Winkel. Das Drehzentrum muss gefangen sein.",
+      "merke_en": "360° divided by count gives the angle. The rotation centre must be snapped.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/commands/rotate.htm",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/mirror.htm?Highlight=mirror"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Zwölf Elemente sollen gleichmäßig im Kreis stehen. Welcher Drehwinkel pro Kopie?",
+        "o": [
+          "30°",
+          "12°",
+          "36°",
+          "45°"
+        ],
+        "fe": "Twelve elements should stand evenly in a circle. Which rotation angle per copy?",
+        "oe": [
+          "30°",
+          "12°",
+          "36°",
+          "45°"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-04-Transform-04",
+      "gruppeId": "DE1-RiM-04-Transform",
+      "modus": "text",
+      "name": "Unterlage sperren, Möbel bündeln",
+      "name_en": "Lock the underlay, bundle the furniture",
+      "vorderseite": "Ein importierter Grundriss soll nicht verrutschen, ein Möbel aus 12 Teilen soll als Einheit bewegt werden: Wie?",
+      "vorderseite_en": "An imported floor plan should not shift, a piece of furniture made of 12 parts should move as one unit: how?",
+      "notiz": "**Weg A:**\nGrundriss mit Lock sperren (sichtbar, fangbar, nicht wählbar), Möbelteile mit Group bündeln\n\n**Weg B:**\nGrundriss auf eigenen Layer legen und den Layer sperren, Möbel ebenfalls auf eigenen Layer\n\n**Wann welcher Weg:**\n- A: schnell für einzelne Objekte\n- B: sauberer bei vielen Objekten und Varianten\n\n**Falle:**\nJoin statt Group: Teile werden zu einer Polyfläche verschmolzen und lassen sich nicht mehr einzeln bearbeiten.\n\n**Prompt-Check:**\n„Sperre die Grundriss-Kurven und gruppiere alle Teile des Regals.“",
+      "notiz_en": "**Route A:**\nLock the floor plan (visible, snappable, not selectable), bundle the furniture parts with Group\n\n**Route B:**\nPut the floor plan on its own layer and lock the layer, furniture on its own layer too\n\n**When to use which:**\n- A: quick for single objects\n- B: cleaner with many objects and variants\n\n**Trap:**\nJoin instead of Group: parts merge into one polysurface and can no longer be edited individually.\n\n**Prompt check:**\n“Lock the floor plan curves and group all parts of the shelf.”",
+      "merke": "Group bündelt, Join verschmilzt, Lock schützt.",
+      "merke_en": "Group bundles, Join merges, Lock protects.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/lock.htm?Highlight=Lock/unlock",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/group.htm?Highlight=Group",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/join.htm?Highlight=Join"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Zwölf Möbelteile sollen gemeinsam bewegt, aber einzeln bearbeitbar bleiben. Welcher Befehl?",
+        "o": [
+          "Group",
+          "Join",
+          "Boolean Union",
+          "Lock"
+        ],
+        "fe": "Twelve furniture parts should move together but remain individually editable. Which command?",
+        "oe": [
+          "Group",
+          "Join",
+          "Boolean Union",
+          "Lock"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-04-Transform-05",
+      "gruppeId": "DE1-RiM-04-Transform",
+      "modus": "text",
+      "name": "Varianten vergleichen",
+      "name_en": "Comparing variants",
+      "vorderseite": "Drei Entwurfsvarianten liegen im selben Modell und sollen schnell mit fester Kamera umgeschaltet werden: Wie?",
+      "vorderseite_en": "Three design variants sit in the same model and should be switched quickly with a fixed camera: how?",
+      "notiz": "**Weg A:**\nJede Variante auf einen eigenen Layer, je Variante Layer-Sichtbarkeit und Ansicht als Snapshot speichern\n\n**Weg B:**\nVarianten nebeneinander verschieben (Move) und gemeinsam zeigen\n\n**Wann welcher Weg:**\n- A: Vergleich im gleichen Kontext und Blickwinkel, ideal für Präsentationen\n- B: direkter Vergleich auf einen Blick\n\n**Falle:**\nVarianten auf demselben Layer: Umschalten heißt dann jedes Mal einzeln ein- und ausblenden.\n\n**Prompt-Check:**\n„Lege jede Variante auf einen eigenen Layer und speichere pro Variante einen Snapshot mit Layerzustand und Kamera.“",
+      "notiz_en": "**Route A:**\nEach variant on its own layer, save layer visibility and view as a Snapshot per variant\n\n**Route B:**\nMove variants side by side and show them together\n\n**When to use which:**\n- A: comparison in the same context and angle, ideal for presentations\n- B: direct side-by-side comparison\n\n**Trap:**\nVariants on the same layer: switching then means hiding and showing each object individually.\n\n**Prompt check:**\n“Put each variant on its own layer and save one Snapshot per variant with layer state and camera.”",
+      "merke": "Layer trennen Inhalte, Snapshots speichern Zustände.",
+      "merke_en": "Layers separate content, Snapshots store states.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/snapshots.htm?Highlight=snapshot",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/move.htm?Highlight=move",
+        "https://www.designstrategies.org/visualisation/set-camera-views-in-rhino-6/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Was speichert ein Snapshot, um Varianten schnell umzuschalten?",
+        "o": [
+          "Layer-Sichtbarkeit und Ansicht",
+          "Nur die Geometrie als Kopie",
+          "Die Maßeinheit des Modells",
+          "Die Rendermaterialien als Datei"
+        ],
+        "fe": "What does a Snapshot store to switch variants quickly?",
+        "oe": [
+          "Layer visibility and view",
+          "Only the geometry as a copy",
+          "The model units",
+          "The render materials as a file"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-05-Fertigung-00",
+      "gruppeId": "DE1-RiM-05-Fertigung",
+      "modus": "text",
+      "name": "Übersicht: 3D → 2D & Fertigung",
+      "name_en": "Overview: 3D → 2D & fabrication",
+      "vorderseite": "Vom Modell zum Plan, zum Laser, zum Drucker.",
+      "vorderseite_en": "From model to drawing, to laser cutter, to printer.",
+      "notiz": "**Worum es geht:**\nAus dem 3D-Modell Zeichnungen und fertigbare Daten ableiten.\n\n**Befehle:**\nMake2D, Clipping Plane, Scale, Analyze, Distance, Mesh, ToNURBS, Biber\n\n**Bezug:**\nÜbung 1 Teil 2 (3D-Druck), Übung 2 Teil 4 (Abwicklung, SVG), Schnitte mit Make2D",
+      "notiz_en": "**What it is about:**\nDeriving drawings and fabrication-ready data from the 3D model.\n\n**Commands:**\nMake2D, Clipping Plane, Scale, Analyze, Distance, Mesh, ToNURBS, Biber\n\n**Context:**\nExercise 1 part 2 (3D printing), exercise 2 part 4 (unrolling, SVG), sections with Make2D",
+      "merke": "Jede Maschine will etwas anderes: der Laser saubere 2D-Kurven, der Drucker einen geschlossenen Körper.",
+      "merke_en": "Every machine wants something different: the laser clean 2D curves, the printer a closed body.",
+      "links": [
+        "https://www.designstrategies.org/de1-update-ubung-1-subdivision/",
+        "https://www.designstrategies.org/de-de1-ubung-2-teil-4-abwicklung-in-biber-und-export-als-svg/",
+        "https://www.designstrategies.org/sections-with-make2d/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00"
+    },
+    {
+      "id": "DE1-RiM-05-Fertigung-01",
+      "gruppeId": "DE1-RiM-05-Fertigung",
+      "modus": "text",
+      "name": "Ansicht aus dem Modell",
+      "name_en": "Elevation from the model",
+      "vorderseite": "Aus einem 3D-Möbel sollen Front- und Seitenansicht als 2D-Linien für den Plan entstehen: Wie?",
+      "vorderseite_en": "Front and side elevation of a 3D furniture piece should become 2D lines for the drawing: how?",
+      "notiz": "**Weg A:**\nAnsicht Front aktivieren, Objekte wählen, Make2D (verdeckte Linien wahlweise auf eigenem Layer), wiederholen für Seitenansicht\n\n**Weg B:**\nMake2D mit Option für mehrere Ansichten in einem Durchgang\n\n**Wann welcher Weg:**\n- A: volle Kontrolle pro Ansicht\n- B: schnell für Standardansichten\n\n**Falle:**\nMake2D aus der Perspektive: Ergebnis ist verzerrt und nicht maßstäblich. Für Pläne immer Parallelansichten.\n\n**Prompt-Check:**\n„Erzeuge mit Make2D die Front- und die rechte Seitenansicht des Regals, verdeckte Kanten auf eigenem Layer.“",
+      "notiz_en": "**Route A:**\nActivate the front view, select objects, Make2D (hidden lines optionally on their own layer), repeat for the side view\n\n**Route B:**\nMake2D with the option for several views in one pass\n\n**When to use which:**\n- A: full control per view\n- B: quick for standard views\n\n**Trap:**\nMake2D from the perspective: the result is distorted and not to scale. Always use parallel views for drawings.\n\n**Prompt check:**\n“Use Make2D to create the front and right elevation of the shelf, hidden edges on their own layer.”",
+      "merke": "Pläne entstehen aus Parallelansichten. Perspektive ist für Bilder, nicht für Maße.",
+      "merke_en": "Drawings come from parallel views. Perspective is for images, not dimensions.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/make2d.htm?Highlight=make2d",
+        "https://www.designstrategies.org/sections-with-make2d/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Aus welcher Ansicht entsteht mit Make2D eine maßstäbliche Ansichtszeichnung?",
+        "o": [
+          "Aus einer Parallelansicht wie Front",
+          "Aus der Perspektive",
+          "Aus jeder Ansicht gleich gut",
+          "Nur aus der Draufsicht"
+        ],
+        "fe": "From which view does Make2D produce a to-scale elevation drawing?",
+        "oe": [
+          "From a parallel view such as Front",
+          "From the perspective view",
+          "From any view equally well",
+          "Only from the top view"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-05-Fertigung-02",
+      "gruppeId": "DE1-RiM-05-Fertigung",
+      "modus": "text",
+      "name": "Schnitt durchs Modell",
+      "name_en": "Section through the model",
+      "vorderseite": "Durch ein Raummodell soll ein Schnitt als 2D-Zeichnung entstehen: Wie?",
+      "vorderseite_en": "A section should be produced through a room model as a 2D drawing: how?",
+      "notiz": "**Weg A:**\nClipping Plane an die Schnittposition setzen, Ansicht senkrecht zur Schnittebene, Make2D mit Schnittlinien\n\n**Weg B:**\nKopie des Modells mit einer großen Box per Boolean Difference aufschneiden, dann Make2D\n\n**Wann welcher Weg:**\n- A: zerstörungsfrei, Schnitt verschiebbar\n- B: wenn auch ein aufgeschnittenes 3D-Bild oder Modell gebraucht wird\n\n**Falle:**\nVariante B am Original statt an einer Kopie: Das Modell ist danach zerstört.\n\n**Prompt-Check:**\n„Setze eine Clipping Plane bei x=1200 mm, schaue senkrecht darauf und erzeuge einen Make2D-Schnitt.“",
+      "notiz_en": "**Route A:**\nPlace a clipping plane at the section position, view perpendicular to the section plane, Make2D with section lines\n\n**Route B:**\nCut a copy of the model open with a large box using Boolean Difference, then Make2D\n\n**When to use which:**\n- A: non-destructive, the section can be moved\n- B when a cut-open 3D image or model is needed too\n\n**Trap:**\nOption B on the original instead of a copy: the model is destroyed afterwards.\n\n**Prompt check:**\n“Place a clipping plane at x=1200 mm, look at it perpendicularly and create a Make2D section.”",
+      "merke": "Clipping Plane schneidet nur die Darstellung, nicht das Modell. Das hält den Schnitt flexibel.",
+      "merke_en": "A clipping plane cuts only the display, not the model. That keeps the section flexible.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/make2d.htm?Highlight=make2d",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/booleanunion.htm?Highlight=Boolean",
+        "https://www.designstrategies.org/sections-with-make2d/",
+        "https://www.designstrategies.org/visualisation/set-camera-views-in-rhino-6/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Was ist der Vorteil einer Clipping Plane gegenüber einem Boolean-Schnitt?",
+        "o": [
+          "Das Modell bleibt unverändert, der Schnitt ist verschiebbar",
+          "Sie erzeugt automatisch einen Solid",
+          "Sie funktioniert nur in der Perspektive",
+          "Sie ersetzt Make2D komplett"
+        ],
+        "fe": "What is the advantage of a clipping plane over a Boolean cut?",
+        "oe": [
+          "The model stays unchanged, the section can be moved",
+          "It automatically creates a solid",
+          "It only works in perspective view",
+          "It replaces Make2D completely"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-05-Fertigung-03",
+      "gruppeId": "DE1-RiM-05-Fertigung",
+      "modus": "text",
+      "name": "Plattenteile für den Laser",
+      "name_en": "Plate parts for the laser",
+      "vorderseite": "Ein Modell aus 6 mm Platten soll als SVG für den Laser vorbereitet werden: Wie?",
+      "vorderseite_en": "A model made of 6 mm plates should be prepared as SVG for the laser: how?",
+      "notiz": "**Weg A:**\nBiber-Template: Teile abwickeln, auf der Fläche anordnen, als SVG exportieren (Übung 2 Teil 4)\n\n**Weg B:**\nTeile manuell flach in die Top-Ebene drehen (Rotate, Move), Make2D in Top, Kurven exportieren\n\n**Wann welcher Weg:**\n- A: viele Teile, Verbindungen und Beschriftung inklusive\n- B: wenige einfache Teile oder wenn Biber nicht verfügbar ist\n\n**Falle:**\nDoppelte Linien übereinander: Der Laser schneidet zweimal und verbrennt die Kante. Vor dem Export prüfen.\n\n**Prompt-Check:**\n„Lege alle Plattenteile flach in die Top-Ebene, erzeuge die Umrisse mit Make2D und prüfe auf doppelte Kurven.“",
+      "notiz_en": "**Route A:**\nBiber template: unroll parts, arrange them on the sheet, export as SVG (exercise 2 part 4)\n\n**Route B:**\nRotate parts flat into the top plane manually (Rotate, Move), Make2D in Top, export curves\n\n**When to use which:**\n- A: many parts, joints and labelling included\n- B: few simple parts or when Biber is not available\n\n**Trap:**\nDuplicate lines on top of each other: the laser cuts twice and burns the edge. Check before exporting.\n\n**Prompt check:**\n“Lay all plate parts flat in the top plane, create the outlines with Make2D and check for duplicate curves.”",
+      "merke": "Laser will flache, geschlossene, einfache Kurven: keine Doppellinien, keine offenen Enden.",
+      "merke_en": "The laser wants flat, closed, single curves: no duplicate lines, no open ends.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/make2d.htm?Highlight=make2d",
+        "https://docs.mcneel.com/rhino/8/help/en-us/commands/rotate.htm",
+        "https://www.designstrategies.org/de-de1-ubung-2-teil-4-abwicklung-in-biber-und-export-als-svg/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Warum sind doppelte, übereinanderliegende Linien in einer Laserdatei ein Problem?",
+        "o": [
+          "Der Laser schneidet zweimal und verbrennt die Kante",
+          "Die Datei lässt sich nicht öffnen",
+          "Die Teile werden gespiegelt",
+          "Die Materialstärke verdoppelt sich"
+        ],
+        "fe": "Why are duplicate, overlapping lines in a laser file a problem?",
+        "oe": [
+          "The laser cuts twice and burns the edge",
+          "The file cannot be opened",
+          "The parts get mirrored",
+          "The material thickness doubles"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-05-Fertigung-04",
+      "gruppeId": "DE1-RiM-05-Fertigung",
+      "modus": "text",
+      "name": "Bereit für den 3D-Druck",
+      "name_en": "Ready for 3D printing",
+      "vorderseite": "Eine Freiform (SubD) soll gedruckt werden: Was prüfst und tust du vor dem Export?",
+      "vorderseite_en": "A freeform (SubD) should be printed: what do you check and do before exporting?",
+      "notiz": "**Weg A:**\nGeschlossenheit prüfen (Analyze, Naked Edges), Wandstärke mit Distance messen, Mesh mit passender Feinheit, als STL exportieren\n\n**Weg B:**\nErst ToNURBS, offene Stellen mit Cap schließen, dann exportieren\n\n**Wann welcher Weg:**\n- A: direkter Weg, wenn die SubD geschlossen ist\n- B, wenn noch NURBS-Operationen wie Boolean folgen\n\n**Falle:**\nWände dünner als die Mindestwandstärke des Druckers brechen oder werden gar nicht gedruckt.\n\n**Prompt-Check:**\n„Prüfe, ob das Objekt geschlossen ist, miss die dünnste Wand, erzeuge ein feines Mesh und exportiere als STL.“",
+      "notiz_en": "**Route A:**\nCheck closedness (Analyze, Naked Edges), measure wall thickness with Distance, Mesh with suitable density, export as STL\n\n**Route B:**\nToNURBS first, close openings with Cap, then export\n\n**When to use which:**\n- A: direct route when the SubD is closed\n- B when NURBS operations such as Boolean still follow\n\n**Trap:**\nWalls thinner than the printer's minimum wall thickness break or are not printed at all.\n\n**Prompt check:**\n“Check whether the object is closed, measure the thinnest wall, create a fine mesh and export as STL.”",
+      "merke": "Drucken heißt: geschlossen, ausreichend dick, sauber vernetzt.",
+      "merke_en": "Printing means: closed, thick enough, cleanly meshed.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/toolbarmap/analyze_toolbar.htm",
+        "https://docs.mcneel.com/rhino/8/help/en-us/commands/distance.htm",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/mesh.htm?Highlight=mesh",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/tonurbs.htm?Highlight=nurbs",
+        "https://www.designstrategies.org/de1-update-ubung-1-subdivision/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Was muss ein Körper vor allem sein, damit er sich drucken lässt?",
+        "o": [
+          "Geschlossen, ohne offene Kanten",
+          "Gruppiert",
+          "In Kontrollpunkt-Darstellung",
+          "Planar"
+        ],
+        "fe": "Above all, what must a body be so it can be printed?",
+        "oe": [
+          "Closed, without open edges",
+          "Grouped",
+          "In control point display",
+          "Planar"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-05-Fertigung-05",
+      "gruppeId": "DE1-RiM-05-Fertigung",
+      "modus": "text",
+      "name": "Modell im Maßstab 1:10",
+      "name_en": "Model at 1:10 scale",
+      "vorderseite": "Ein 1:1-Möbel soll als Modell 1:10 aus 3 mm Pappe gebaut werden: Was passiert mit der Plattenstärke?",
+      "vorderseite_en": "A 1:1 furniture piece should be built as a 1:10 model from 3 mm cardboard: what happens to the plate thickness?",
+      "notiz": "**Weg A:**\nGeometrie mit Scale Faktor 0,1 verkleinern, Bauteilstärken anschließend auf reale 3 mm Modellmaterial anpassen\n\n**Weg B:**\nGleich im Maßstab neu aufbauen: Umrisskurven skalieren und mit 3 mm extrudieren\n\n**Wann welcher Weg:**\n- A, wenn das 3D-Modell fertig ist\n- B, wenn ohnehin aus 2D-Kurven gearbeitet wird\n\n**Falle:**\nEinfach skalieren: Eine 18 mm Platte wird 1,8 mm, das gibt es als Modellmaterial nicht. Schlitze passen dann nicht mehr.\n\n**Prompt-Check:**\n„Skaliere das Möbel auf 1:10 und passe alle Plattenstärken und Schlitze auf 3 mm Pappe an.“",
+      "notiz_en": "**Route A:**\nReduce the geometry with Scale factor 0.1, then adjust part thicknesses to the real 3 mm model material\n\n**Route B:**\nRebuild directly at scale: scale the outline curves and extrude 3 mm\n\n**When to use which:**\n- A when the 3D model is finished\n- B when working from 2D curves anyway\n\n**Trap:**\nSimply scaling: an 18 mm plate becomes 1.8 mm, which doesn't exist as model material. Slots no longer fit.\n\n**Prompt check:**\n“Scale the furniture to 1:10 and adjust all plate thicknesses and slots to 3 mm cardboard.”",
+      "merke": "Form skaliert, Material nicht. Materialstärke ist eine Fertigungsgröße, keine Modellgröße.",
+      "merke_en": "Form scales, material doesn't. Material thickness is a fabrication value, not a model value.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/scale.htm?Highlight=scale",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#seealso/sak_extrude.htm?Highlight=extrude",
+        "https://www.designstrategies.org/wp-content/uploads/DE_Visu_Materialstaerke_01.jpg"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Ein 1:1-Möbel aus 18 mm Platten wird 1:10 skaliert. Welches Problem entsteht beim Modellbau?",
+        "o": [
+          "Die Plattenstärke wird 1,8 mm statt realer Materialstärke",
+          "Die Maßeinheit springt auf Meter",
+          "Die Kurven werden offen",
+          "Die Teile werden automatisch gruppiert"
+        ],
+        "fe": "A 1:1 furniture piece of 18 mm plates is scaled to 1:10. What problem arises for model making?",
+        "oe": [
+          "Plate thickness becomes 1.8 mm instead of a real material thickness",
+          "The units jump to metres",
+          "The curves become open",
+          "The parts get grouped automatically"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-06-Diagnose-00",
+      "gruppeId": "DE1-RiM-06-Diagnose",
+      "modus": "text",
+      "name": "Übersicht: Diagnose",
+      "name_en": "Overview: Diagnosis",
+      "vorderseite": "Warum geht's nicht? Fehler lesen statt neu anfangen.",
+      "vorderseite_en": "Why doesn't it work? Read the error instead of starting over.",
+      "notiz": "**Worum es geht:**\nTypische Fehlerbilder erkennen und gezielt beheben.\n\n**Befehle:**\nAnalyze, Dir, Flip, Distance, Select, Join, Explode, Cap, Lock\n\n**Bezug:**\nBegleitend zu allen Übungen, Einheiten und Toleranz aus dem Lernpfad",
+      "notiz_en": "**What it is about:**\nRecognising typical failure patterns and fixing them specifically.\n\n**Commands:**\nAnalyze, Dir, Flip, Distance, Select, Join, Explode, Cap, Lock\n\n**Context:**\nAlongside all exercises, units and tolerance from the learning path",
+      "merke": "Erst die Ursache benennen, dann reparieren. Gerade hier hilft die KI nur, wenn du die richtige Frage stellst.",
+      "merke_en": "Name the cause first, then repair. This is exactly where the AI only helps if you ask the right question.",
+      "links": [
+        "https://www.designstrategies.org/de1-grundlagen-der-fangfunktionen-snap-planar-cplane/",
+        "https://www.rhino3d.education/courses/new-to-rhino3d/lectures/59680456"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00"
+    },
+    {
+      "id": "DE1-RiM-06-Diagnose-01",
+      "gruppeId": "DE1-RiM-06-Diagnose",
+      "modus": "text",
+      "name": "Fläche statt Solid",
+      "name_en": "Surface instead of solid",
+      "vorderseite": "Extrude liefert nur eine Fläche oder eine offene Polyfläche: Welche drei Ursachen prüfst du?",
+      "vorderseite_en": "Extrude only returns a surface or an open polysurface: which three causes do you check?",
+      "notiz": "**Ursache 1:**\nKurve offen, häufig Einzelsegmente aus DXF. Mit Select offene Kurven finden, mit Join beheben.\n\n**Ursache 2:**\nOption Solid=No. Neu extrudieren mit Solid=Yes.\n\n**Ursache 3:**\nKurve nicht planar, dann ist kein Deckel möglich. Kurve in der Draufsicht mit Planar-Modus neu zeichnen.\n\n**Reparatur am Ergebnis:**\nCap schließt planare Öffnungen. Analyze (Edge Tools, Naked Edges) zeigt verbleibende Lücken.\n\n**Prompt-Check:**\n„Prüfe, ob die Kurve geschlossen und planar ist, sonst Join bzw. planar neu zeichnen, dann Extrude als Solid.“",
+      "notiz_en": "**Cause 1:**\nCurve is open, often single segments from DXF. Find open curves with Select, fix with Join.\n\n**Cause 2:**\nOption Solid=No. Extrude again with Solid=Yes.\n\n**Cause 3:**\nCurve is not planar, so no cap is possible. Redraw the curve in the top view with Planar mode on.\n\n**Repairing the result:**\nCap closes planar openings. Analyze (Edge Tools, Naked Edges) shows remaining gaps.\n\n**Prompt check:**\n“Check whether the curve is closed and planar, otherwise Join or redraw it planar, then extrude as solid.”",
+      "merke": "Solid entsteht nur aus geschlossen, planar und Solid=Yes. Fehlt eins davon, gibt es nur eine Fläche.",
+      "merke_en": "A solid needs closed, planar and Solid=Yes. If one is missing, you only get a surface.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/join.htm?Highlight=Join",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/cap.htm?Highlight=cap",
+        "https://docs.mcneel.com/rhino/8/help/en-us/toolbarmap/analyze_toolbar.htm",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/selection_commands.htm?Highlight=select",
+        "https://www.designstrategies.org/de1-grundlagen-der-fangfunktionen-snap-planar-cplane/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Kurve geschlossen, Solid=Yes gesetzt, trotzdem bleibt die Extrusion oben und unten offen. Ursache?",
+        "o": [
+          "Die Kurve ist nicht planar",
+          "Die Kurve ist zu komplex",
+          "Die Extrusionshöhe ist zu klein",
+          "Die Kurve liegt nicht im Ursprung"
+        ],
+        "fe": "Curve closed, Solid=Yes set, yet the extrusion stays open at top and bottom. Cause?",
+        "oe": [
+          "The curve is not planar",
+          "The curve is too complex",
+          "The extrusion height is too small",
+          "The curve is not at the origin"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-06-Diagnose-02",
+      "gruppeId": "DE1-RiM-06-Diagnose",
+      "modus": "text",
+      "name": "Boolean schlägt fehl",
+      "name_en": "Boolean fails",
+      "vorderseite": "Boolean Difference meldet einen Fehler oder liefert Unsinn: Welche Ursachen prüfst du?",
+      "vorderseite_en": "Boolean Difference reports an error or returns nonsense: which causes do you check?",
+      "notiz": "**Ursache 1:**\nEin Körper ist nicht geschlossen. Analyze (Naked Edges) zeigen, offene Stellen mit Cap oder Join schließen.\n\n**Ursache 2:**\nKoplanare, bündige Flächen. Werkzeugkörper überstehen lassen.\n\n**Ursache 3:**\nKörper berühren sich nicht wirklich. Mit Distance oder in Seitenansicht prüfen, mit Move korrigieren.\n\n**Ursache 4:**\nFalsche Reihenfolge: zuerst das Objekt, von dem abgezogen wird, dann der Werkzeugkörper.\n\n**Prompt-Check:**\n„Prüfe beide Körper auf offene Kanten, ob sie sich durchdringen und ob Flächen bündig liegen, dann Boolean Difference.“",
+      "notiz_en": "**Cause 1:**\nA body is not closed. Show with Analyze (Naked Edges), close openings with Cap or Join.\n\n**Cause 2:**\nCoplanar, flush faces. Let the cutter overshoot.\n\n**Cause 3:**\nBodies don't actually intersect. Check with Distance or in a side view, correct with Move.\n\n**Cause 4:**\nWrong order: first the object to subtract from, then the cutter.\n\n**Prompt check:**\n“Check both bodies for open edges, whether they intersect and whether faces are flush, then Boolean Difference.”",
+      "merke": "Boolean braucht geschlossene Körper, die sich echt durchdringen, ohne bündige Flächen.",
+      "merke_en": "Boolean needs closed bodies that truly intersect, without flush faces.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/booleanunion.htm?Highlight=Boolean",
+        "https://docs.mcneel.com/rhino/8/help/en-us/toolbarmap/analyze_toolbar.htm",
+        "https://docs.mcneel.com/rhino/8/help/en-us/commands/distance.htm",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/cap.htm?Highlight=cap",
+        "https://www.designstrategies.org/de1-ubung-2-teil-1-einfuhrung-boolean-subtraktion/"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Boolean Difference liefert ein leeres oder unverändertes Ergebnis. Was ist die häufigste Ursache?",
+        "o": [
+          "Ein Körper ist offen oder Flächen liegen bündig",
+          "Die Objekte sind auf verschiedenen Layern",
+          "Die Ansicht ist nicht Top",
+          "Die Objekte sind zu groß"
+        ],
+        "fe": "Boolean Difference returns an empty or unchanged result. What is the most common cause?",
+        "oe": [
+          "A body is open or faces are flush",
+          "The objects are on different layers",
+          "The view is not Top",
+          "The objects are too large"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-06-Diagnose-03",
+      "gruppeId": "DE1-RiM-06-Diagnose",
+      "modus": "text",
+      "name": "OffsetSrf in die falsche Richtung",
+      "name_en": "OffsetSrf in the wrong direction",
+      "vorderseite": "OffsetSrf baut die Dicke nach außen statt nach innen auf: Warum, und wie korrigierst du das?",
+      "vorderseite_en": "OffsetSrf builds the thickness outwards instead of inwards: why, and how do you fix it?",
+      "notiz": "**Ursache:**\nOffsetSrf folgt der Flächennormalen. Sie zeigt in die falsche Richtung.\n\n**Weg A:**\nVorher mit Dir die Normalen anzeigen und umdrehen, dann OffsetSrf\n\n**Weg B:**\nIm OffsetSrf-Befehl die Option FlipAll nutzen oder danach Flip\n\n**Falle:**\nBei Fotowand oder Schale verschiebt sich sonst die Außenkante, Anschlussmaße stimmen nicht mehr.\n\n**Prompt-Check:**\n„Zeige die Flächennormalen, richte sie nach innen und erzeuge dann 15 mm Wandstärke mit OffsetSrf als Solid an.“",
+      "notiz_en": "**Cause:**\nOffsetSrf follows the surface normal. It points the wrong way.\n\n**Route A:**\nShow and flip the normals with Dir first, then OffsetSrf\n\n**Route B:**\nUse the FlipAll option within OffsetSrf or Flip afterwards\n\n**Trap:**\nWith a photo wall or shell the outer edge shifts otherwise, connecting dimensions no longer fit.\n\n**Prompt check:**\n“Show the surface normals, point them inwards and then create 15 mm wall thickness with OffsetSrf as solid.”",
+      "merke": "Richtung ist Information: Dir zeigt sie, Flip dreht sie.",
+      "merke_en": "Direction is information: Dir shows it, Flip reverses it.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/offsetsrf.htm?Highlight=Surface%20offset",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/dir.htm?Highlight=Dir",
+        "https://docs.mcneel.com/rhino/8/help/en-us/commands/flip.htm"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "OffsetSrf erzeugt die Dicke auf der falschen Seite. Was bestimmt die Richtung?",
+        "o": [
+          "Die Flächennormale",
+          "Die aktive Ansicht",
+          "Die Reihenfolge der Layer",
+          "Die Gumball-Ausrichtung"
+        ],
+        "fe": "OffsetSrf creates the thickness on the wrong side. What determines the direction?",
+        "oe": [
+          "The surface normal",
+          "The active view",
+          "The layer order",
+          "The Gumball alignment"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-06-Diagnose-04",
+      "gruppeId": "DE1-RiM-06-Diagnose",
+      "modus": "text",
+      "name": "Objekt lässt sich nicht wählen",
+      "name_en": "Object cannot be selected",
+      "vorderseite": "Ein sichtbares Objekt reagiert nicht auf Klicks: Welche Ursachen prüfst du?",
+      "vorderseite_en": "A visible object does not respond to clicks: which causes do you check?",
+      "notiz": "**Ursache 1:**\nObjekt gesperrt (Lock). Mit Unlock (Ctrl+Alt+L) freigeben.\n\n**Ursache 2:**\nLayer gesperrt. Im Layer-Panel das Schloss öffnen.\n\n**Ursache 3:**\nEin anderes Objekt liegt davor oder in derselben Gruppe. Bei mehreren Objekten an einer Stelle aus der Auswahlliste wählen oder über Select nach Typ wählen.\n\n**Ursache 4:**\nAuswahlfilter schränkt Objekttypen ein. Filter prüfen.\n\n**Prompt-Check:**\n„Prüfe, ob das Objekt oder sein Layer gesperrt ist und ob ein Auswahlfilter aktiv ist.“",
+      "notiz_en": "**Cause 1:**\nObject locked (Lock). Release with Unlock (Ctrl+Alt+L).\n\n**Cause 2:**\nLayer locked. Open the lock in the layer panel.\n\n**Cause 3:**\nAnother object lies in front or in the same group. With several objects at one spot pick from the selection list, or select by type via Select.\n\n**Cause 4:**\nSelection filter restricts object types. Check the filter.\n\n**Prompt check:**\n“Check whether the object or its layer is locked and whether a selection filter is active.”",
+      "merke": "Sichtbar heißt nicht wählbar: Lock, Layer und Filter prüfen.",
+      "merke_en": "Visible does not mean selectable: check Lock, layer and filter.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/lock.htm?Highlight=Lock/unlock",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/selection_commands.htm?Highlight=select"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Ein Objekt ist sichtbar und fangbar, lässt sich aber nicht anwählen. Wahrscheinlichste Ursache?",
+        "o": [
+          "Es ist mit Lock gesperrt",
+          "Es liegt nicht im Ursprung",
+          "Es ist ein Solid",
+          "Die Ansicht ist perspektivisch"
+        ],
+        "fe": "An object is visible and snappable but cannot be selected. Most likely cause?",
+        "oe": [
+          "It is locked with Lock",
+          "It is not at the origin",
+          "It is a solid",
+          "The view is perspective"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-06-Diagnose-05",
+      "gruppeId": "DE1-RiM-06-Diagnose",
+      "modus": "text",
+      "name": "Falscher Maßstab nach Import",
+      "name_en": "Wrong scale after import",
+      "vorderseite": "Ein importiertes Möbel ist plötzlich 1000-mal zu groß, Booleans werden unzuverlässig: Was ist los?",
+      "vorderseite_en": "An imported furniture piece is suddenly 1000 times too large, Booleans become unreliable: what is going on?",
+      "notiz": "**Ursache:**\nEinheiten passen nicht: Datei in Meter, Modell in Millimeter, oder umgekehrt. DE1-Standard: Millimeter, absolute Toleranz 0,01.\n\n**Weg A:**\nMit Distance ein bekanntes Maß nachmessen, dann mit Scale korrigieren (Faktor 0,001 oder 1000)\n\n**Weg B:**\nNeu importieren und beim Import Einheiten skalieren lassen\n\n**Falle:**\nFalsche Toleranz bei falscher Größe: Booleans und Join scheitern, weil Abstände relativ zur Toleranz zu groß oder zu klein sind.\n\n**Prompt-Check:**\n„Miss die Breite des Stuhls; ist sie 1000-fach zu groß, skaliere mit Faktor 0,001 vom Ursprung.“",
+      "notiz_en": "**Cause:**\nUnits don't match: file in metres, model in millimetres, or vice versa. DE1 standard: millimetres, absolute tolerance 0.01.\n\n**Route A:**\nMeasure a known dimension with Distance, then correct with Scale (factor 0.001 or 1000)\n\n**Route B:**\nRe-import and let the import scale the units\n\n**Trap:**\nWrong tolerance at the wrong size: Booleans and Join fail because gaps are too large or too small relative to the tolerance.\n\n**Prompt check:**\n“Measure the chair width; if it is 1000 times too large, scale by 0.001 from the origin.”",
+      "merke": "Erst messen, dann skalieren. Einheit und Toleranz gehören zusammen.",
+      "merke_en": "Measure first, then scale. Units and tolerance belong together.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/commands/distance.htm",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/scale.htm?Highlight=scale",
+        "https://www.rhino3d.education/courses/new-to-rhino3d/lectures/59680456"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Ein importierter Stuhl misst 450.000 mm Breite statt 450 mm. Wahrscheinlichste Ursache?",
+        "o": [
+          "Einheitenkonflikt zwischen Meter und Millimeter",
+          "Der Stuhl wurde doppelt importiert",
+          "Die Toleranz ist zu fein eingestellt",
+          "Der Stuhl ist ein Mesh"
+        ],
+        "fe": "An imported chair measures 450,000 mm wide instead of 450 mm. Most likely cause?",
+        "oe": [
+          "Unit conflict between metres and millimetres",
+          "The chair was imported twice",
+          "The tolerance is set too fine",
+          "The chair is a mesh"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-07-Horizont-00",
+      "gruppeId": "DE1-RiM-07-Horizont",
+      "modus": "text",
+      "name": "Übersicht: Horizont",
+      "name_en": "Overview: Horizon",
+      "vorderseite": "Befehle über DE1 hinaus: neue Wege kennen, bevor die KI sie vorschlägt.",
+      "vorderseite_en": "Commands beyond DE1: know new routes before the AI suggests them.",
+      "notiz": "**Was hier steht:**\nAufgaben, die mit DE1-Befehlen umständlich oder gar nicht lösbar sind. Zum Selbststudium.\n\n**Befehle:**\n- Revolve, RailRevolve\n- Sweep1, Sweep2, Pipe\n- CrvSeam\n\n**Umgang:**\nErst überlegen, wie weit du mit DE1-Befehlen kommst. Dann den neuen Befehl als Abkürzung erkennen.",
+      "notiz_en": "**What is here:**\nTasks that are cumbersome or impossible with DE1 commands. For self-study.\n\n**Commands:**\n- Revolve, RailRevolve\n- Sweep1, Sweep2, Pipe\n- CrvSeam\n\n**Approach:**\nFirst think how far you get with DE1 commands. Then recognise the new command as a shortcut.",
+      "merke": "Horizont heißt: Du weißt, dass es den Befehl gibt, und kannst die KI gezielt danach fragen.",
+      "merke_en": "Horizon means: you know the command exists and can ask the AI for it specifically.",
+      "links": [],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00"
+    },
+    {
+      "id": "DE1-RiM-07-Horizont-01",
+      "gruppeId": "DE1-RiM-07-Horizont",
+      "modus": "text",
+      "name": "Rotationskörper aus Profil",
+      "name_en": "Revolved body from profile",
+      "vorderseite": "Halbes Profil eines Leuchtenschirms in der Frontansicht: Wie entsteht daraus ein geschlossener Körper?",
+      "vorderseite_en": "Half profile of a lampshade in the front view: how do you create a closed body from it?",
+      "notiz": "**Weg A:**\nRevolve (Profil wählen, Achse mit zwei Punkten, FullCircle)\n\n**Weg B:**\nRailRevolve (Profil, Schienenkurve, Achse), wenn der Grundriss nicht kreisrund ist (z. B. oval)\n\n**Mit DE1-Befehlen:**\nNur angenähert, z. B. Loft durch mehrere skalierte Kreise. Revolve ist exakter und schneller.\n\n**Falle:**\nKreuzt das Profil die Achse, durchdringt sich der Körper selbst. Endet das Profil nicht auf der Achse, bleibt ein Loch. Wanddicke danach mit OffsetSrf.\n\n**Prompt-Check:**\n„Revolve das Profil 360° um die vertikale Achse durch den Ursprung.“",
+      "notiz_en": "**Route A:**\nRevolve (select profile, axis by two points, FullCircle)\n\n**Route B:**\nRailRevolve (profile, rail curve, axis) when the plan is not circular (e.g. oval)\n\n**With DE1 commands:**\nOnly approximated, e.g. Loft through several scaled circles. Revolve is more precise and faster.\n\n**Trap:**\nIf the profile crosses the axis, the body self-intersects. If it does not end on the axis, a hole remains. Add wall thickness with OffsetSrf.\n\n**Prompt check:**\n“Revolve the profile 360° around the vertical axis through the origin.”",
+      "merke": "Profil endet auf der Achse ergibt geschlossenen Körper, Profil kreuzt die Achse ergibt Fehler.",
+      "merke_en": "Profile ending on the axis gives a closed body, profile crossing the axis gives an error.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/commands/revolve.htm",
+        "https://docs.mcneel.com/rhino/8/help/en-us/commands/railrevolve.htm",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/offsetsrf.htm?Highlight=Surface%20offset"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Ein Leuchtenschirm soll einen ovalen statt runden Grundriss haben. Welcher Befehl?",
+        "o": [
+          "RailRevolve mit ovaler Schienenkurve",
+          "Revolve mit Winkel 180°",
+          "Extrude des Profils entlang der Ellipse",
+          "Revolve, dann Mirror"
+        ],
+        "fe": "A lampshade should have an oval instead of a circular plan. Which command?",
+        "oe": [
+          "RailRevolve with an oval rail curve",
+          "Revolve with a 180° angle",
+          "Extrude the profile along the ellipse",
+          "Revolve, then Mirror"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-07-Horizont-02",
+      "gruppeId": "DE1-RiM-07-Horizont",
+      "modus": "text",
+      "name": "Profil entlang Pfad",
+      "name_en": "Profile along path",
+      "vorderseite": "Handlaufprofil und gekrümmter Treppenverlauf als Kurve: Wie entsteht der Handlauf als Solid?",
+      "vorderseite_en": "Handrail profile and curved stair path as a curve: how do you create the handrail as a solid?",
+      "notiz": "**Weg A:**\nProfil senkrecht an den Pfadanfang setzen, Sweep1 (Schiene, dann Profil), dann Cap\n\n**Weg B:**\nPipe (Radius, Cap=Round), wenn das Profil rund ist\n\n**Mit DE1-Befehlen:**\nNur bei geradem Pfad: Extrude in Pfadrichtung. Für Kurven nicht lösbar.\n\n**Falle:**\nLiegt das Profil nicht senkrecht zum Pfad, wird der Querschnitt verzerrt. Scharfe Knicke erzeugen Selbstdurchdringung.\n\n**Prompt-Check:**\n„Sweep1 das Profil entlang der Pfadkurve, Profil senkrecht am Startpunkt, Enden mit Cap schließen.“",
+      "notiz_en": "**Route A:**\nPlace the profile perpendicular at the start of the path, Sweep1 (rail, then profile), then Cap\n\n**Route B:**\nPipe (radius, Cap=Round) when the profile is round\n\n**With DE1 commands:**\nOnly for a straight path: Extrude along the path. Not solvable for curves.\n\n**Trap:**\nIf the profile is not perpendicular to the path, the cross-section is distorted. Sharp kinks cause self-intersection.\n\n**Prompt check:**\n“Sweep1 the profile along the path curve, profile perpendicular at the start point, close the ends with Cap.”",
+      "merke": "Sweep braucht Schiene plus Profil an der richtigen Stelle. Rundes Profil heißt Pipe.",
+      "merke_en": "Sweep needs a rail plus a profile in the right place. Round profile means Pipe.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/commands/sweep1.htm",
+        "https://docs.mcneel.com/rhino/8/help/en-us/commands/pipe.htm",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/cap.htm?Highlight=cap"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Ein runder Handlauf (Ø 40 mm) soll einem gekrümmten Treppenverlauf folgen. Schnellster Weg?",
+        "o": [
+          "Pipe mit Radius 20 mm, Cap=Round",
+          "Kreis zeichnen, Extrude entlang Z",
+          "Loft zwischen zwei Kreisen",
+          "Revolve des Kreises um den Pfad"
+        ],
+        "fe": "A round handrail (Ø 40 mm) should follow a curved stair path. Fastest route?",
+        "oe": [
+          "Pipe with radius 20 mm, Cap=Round",
+          "Draw a circle, Extrude along Z",
+          "Loft between two circles",
+          "Revolve the circle around the path"
+        ]
+      }
+    },
+    {
+      "id": "DE1-RiM-07-Horizont-03",
+      "gruppeId": "DE1-RiM-07-Horizont",
+      "modus": "text",
+      "name": "Loft präzise steuern",
+      "name_en": "Controlling a loft precisely",
+      "vorderseite": "Ein Loft verdrillt sich trotz gleicher Kurvenrichtung, und die Silhouette soll exakt vorgegeben sein: Was hilft?",
+      "vorderseite_en": "A loft twists despite equal curve direction, and the silhouette must be exact: what helps?",
+      "notiz": "**Weg A:**\nCrvSeam: Nahtpunkte aller Querschnitte auf eine Linie ausrichten, dann Loft\n\n**Weg B:**\nSweep2: Silhouette als zwei Schienen zeichnen, Querschnitte dazwischen\n\n**Mit DE1-Befehlen:**\nDir für die Richtung, Zwischenkurven für die Form. Die Naht lässt sich damit nicht verschieben.\n\n**Falle:**\nBei Sweep2 müssen die Querschnitte die Schienen berühren, sonst bricht der Befehl ab.\n\n**Prompt-Check:**\n„Nahtpunkte mit CrvSeam ausrichten, dann Sweep2 mit den Silhouettenkurven als Schienen.“",
+      "notiz_en": "**Route A:**\nCrvSeam: align the seam points of all sections on one line, then Loft\n\n**Route B:**\nSweep2: draw the silhouette as two rails, sections in between\n\n**With DE1 commands:**\nDir for direction, intermediate curves for shape. The seam cannot be moved this way.\n\n**Trap:**\nWith Sweep2 the sections must touch the rails, otherwise the command fails.\n\n**Prompt check:**\n“Align the seam points with CrvSeam, then Sweep2 with the silhouette curves as rails.”",
+      "merke": "Verdrillung hat zwei Ursachen: Richtung (Dir) und Naht (CrvSeam). Silhouette exakt heißt Sweep2.",
+      "merke_en": "Twisting has two causes: direction (Dir) and seam (CrvSeam). Exact silhouette means Sweep2.",
+      "links": [
+        "https://docs.mcneel.com/rhino/8/help/en-us/commands/crvseam.htm",
+        "https://docs.mcneel.com/rhino/8/help/en-us/commands/sweep2.htm",
+        "https://docs.mcneel.com/rhino/8/help/en-us/index.htm#commands/loft.htm?Highlight=Loft"
+      ],
+      "videoId": null,
+      "videoTitel": null,
+      "foto": null,
+      "erstellt": "2026-12-11T19:02:29.700463+00:00",
+      "raten": {
+        "f": "Kurvenrichtung stimmt, der Loft verdrillt sich trotzdem. Was ist der nächste Prüfschritt?",
+        "o": [
+          "Nahtpunkte prüfen und mit CrvSeam ausrichten",
+          "Kurven mit Explode zerlegen",
+          "Loft durch Extrude ersetzen",
+          "Cap vor dem Loft anwenden"
+        ],
+        "fe": "Curve direction is correct, the loft still twists. What is the next check?",
+        "oe": [
+          "Check seam points and align them with CrvSeam",
+          "Break the curves with Explode",
+          "Replace the loft with Extrude",
+          "Apply Cap before lofting"
+        ]
+      }
+    }
+  ]
+}
