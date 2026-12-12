@@ -69,6 +69,28 @@
       "geschuetzt": true
     },
     {
+      "id": "DE1-RhinoInMind",
+      "name": "DE1 Rhino in Mind",
+      "name_en": "DE1 Rhino in Mind",
+      "beschreibung": "",
+      "stand": "2026-12-12",
+      "hash": "d1ebe618d7efca7004476bae83e4e54ea5a9ff88b5295effd51a628f6ea74705",
+      "gruppen": 7,
+      "karten": 40,
+      "mb": 0.0,
+      "bilder": false,
+      "pfad": [
+        "Innenarchitektur",
+        "Digitales Entwerfen 1"
+      ],
+      "dateien": [
+        "Innenarchitektur/Digitales Entwerfen 1/DE1_2026_RhinoInMind_01.mfx"
+      ],
+      "neu": "",
+      "neu_en": "",
+      "geschuetzt": true
+    },
+    {
       "id": "DE2-Designstrategien",
       "name": "DE2 Design Strategies",
       "name_en": "DE2 Design Strategies",
@@ -130,6 +152,28 @@
       ],
       "dateien": [
         "Innenarchitektur/Digitales Entwerfen 2/DE2_2026_RhinoCommands_01.mfx"
+      ],
+      "neu": "",
+      "neu_en": "",
+      "geschuetzt": true
+    },
+    {
+      "id": "DE2-RhinoInMind",
+      "name": "DE2 Rhino in Mind",
+      "name_en": "DE2 Rhino in Mind",
+      "beschreibung": "",
+      "stand": "2026-12-12",
+      "hash": "130b97db479249ef9f3f01e275dc8f5dd2899be600017d40d436bf863968c10b",
+      "gruppen": 7,
+      "karten": 40,
+      "mb": 0.0,
+      "bilder": false,
+      "pfad": [
+        "Innenarchitektur",
+        "Digitales Entwerfen 2"
+      ],
+      "dateien": [
+        "Innenarchitektur/Digitales Entwerfen 2/DE2_2026_RhinoInMind_01.mfx"
       ],
       "neu": "",
       "neu_en": "",
